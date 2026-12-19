@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game Tournament Zone</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131a2b;
+      --card-2: #1a2338;
+      --text: #eef2ff;
+      --muted: #9aa7c7;
+      --accent: #22c55e;
+      --accent-2: #3b82f6;
+      --danger: #ef4444;
+      --warn: #f59e0b;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+    body.light {
+      --bg: #f3f6fc;
+      --card: #ffffff;
+      --card-2: #eef2f9;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: rgba(15, 23, 42, 0.12);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 92px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand h1 { margin: 0; font-size: 16px; }
+    .brand small { color: var(--muted); font-size: 11px; }
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    button {
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      padding: 7px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    button.primary { background: var(--accent); color: #052e16; border: none; }
+    button.blue { background: var(--accent-2); color: #fff; border: none; }
+    button.danger { background: var(--danger); color: #fff; border: none; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    main { max-width: 960px; margin: 14px auto; padding: 0 12px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
+
+    /* Top Notification Banner */
+    .notif-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(59, 130, 246, 0.18));
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+    .notif-banner.show { display: block; }
+    .notif-title { font-size: 12px; font-weight: 800; color: #fde68a; margin-bottom: 3px; }
+    .notif-text { font-size: 13px; line-height: 1.4; }
+    .notif-meta { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 720px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+    .banner { width: 100%; height: 155px; object-fit: cover; background: var(--card-2); display: block; }
+    .banner-placeholder {
+      width: 100%;
+      height: 82px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(34, 197, 94, 0.14));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+    }
+    .card-body { padding: 13px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); white-space: nowrap; }
+    .badge.full { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge.ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .desc { margin: 7px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+    .meta-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; font-size: 12px; }
+    .meta-box span { display: block; color: var(--muted); font-size: 10.5px; }
+    .meta-box b.prize { color: #86efac; }
+    .countdown { margin: 8px 0 10px; padding: 6px 9px; border-radius: 8px; background: var(--card-2); font-size: 12px; color: var(--warn); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; background: var(--card); border-radius: 12px; overflow: hidden; font-size: 13px; }
+    th, td { padding: 9px 8px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { background: var(--card-2); color: var(--muted); }
+    .chat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; height: 340px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .msg { background: var(--card-2); padding: 8px 10px; border-radius: 10px; font-size: 13px; }
+    .msg-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 3px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    textarea { min-height: 74px; resize: vertical; }
+    .post-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+    }
+    .comment-list {
+      max-height: 260px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin: 10px 0;
+    }
+    .comment-item {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      z-index: 60;
+    }
+    .bottom-nav button {
+      position: relative;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 8px 2px;
+      font-size: 10.5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+    .bottom-nav button.active { color: var(--accent); background: rgba(34, 197, 94, 0.12); }
+    .bottom-nav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-dot {
+      position: absolute;
+      top: 5px;
+      right: 18%;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-dot.show { display: flex; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; }
+    .error-text { color: #fca5a5; font-size: 12px; margin: 6px 0; min-height: 16px; }
+    .queue-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Game Tournament Zone</h1>
+      <small id="userStatus">Guest / ስም አልተገባም</small>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="primary" id="btnSetName" onclick="openProfileModal()">Set Name / ስም</button>
+      <button type="button" onclick="enableBrowserNotifications()">Notify</button>
+      <button type="button" onclick="toggleTheme()">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Top Notification Banner for Latest Admin Post -->
+    <div class="notif-banner" id="latestNotifBanner">
+      <div class="row">
+        <div class="notif-title" id="notifBannerTitle">Important Announcement</div>
+        <button type="button" onclick="dismissNotifBanner()" style="padding:3px 8px;font-size:11px;">Hide</button>
+      </div>
+      <div class="notif-text" id="notifBannerText"></div>
+      <div class="notif-meta" id="notifBannerMeta"></div>
+    </div>
+
+    <!-- HOME -->
+    <section id="sec-home" class="section active">
+      <div class="toolbar">
+        <select id="gameFilter" onchange="renderHome()" style="max-width:210px;">
+          <option value="ALL">All Tournaments</option>
+          <option value="DLS">DLS Tournament</option>
+          <option value="eFootball">eFootball Tournament</option>
+          <option value="FC">FC Tournament</option>
+          <option value="PUBG">PUBG Tournament</option>
+        </select>
+        <button type="button" class="primary" id="btnAddTourney" style="display:none;" onclick="openTourneyModal()">+ Add Tournament</button>
+      </div>
+      <div class="grid" id="tournamentGrid"></div>
+    </section>
+
+    <!-- COMMUNITY POSTS / ANNOUNCEMENTS -->
+    <section id="sec-posts" class="section">
+      <div class="card">
+        <div class="card-body">
+          <div class="row" style="margin-bottom:10px;">
+            <h3 style="margin:0;">Community Posts & Deadlines</h3>
+            <button type="button" onclick="markPostsRead()">Mark Read</button>
+          </div>
+          <div id="communityPostsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STANDINGS -->
+    <section id="sec-standings" class="section">
+      <div class="toolbar">
+        <select id="standingsTourney" onchange="renderStandings()" style="max-width:260px;"></select>
+        <button type="button" class="blue" onclick="openScoreModal()">Submit Score</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Player</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GF</th><th>GA</th><th>GD</th><th>Pts</th></tr>
+        </thead>
+        <tbody id="standingsBody"></tbody>
+      </table>
+      <h3 style="margin-top:18px;">Fixtures / ቀጣይ ተጋጣሚዎች</h3>
+      <div id="fixturesList"></div>
+    </section>
+
+    <!-- CHAT -->
+    <section id="sec-chat" class="section">
+      <div class="chat-box" id="chatBox"></div>
+      <div class="row">
+        <input id="chatInput" maxlength="240" placeholder="መልዕክት ይጻፉ..." onkeydown="if(event.key==='Enter')sendChat()" />
+        <button type="button" class="primary" onclick="sendChat()">Send</button>
+      </div>
+    </section>
+
+    <!-- TELEGRAM -->
+    <section id="sec-telegram" class="section">
+      <div class="card"><div class="card-body">
+        <h3>Official Telegram Community</h3>
+        <p style="color:var(--muted);">ለቀጥታ ማስታወቂያዎች እና ድጋፍ የቴሌግራም ቻናላችንን ይቀላቀሉ።</p>
+        <a href="[https://t.me/Game_TournamentZone](https://t.me/Game_TournamentZone)" target="_blank" rel="noopener">
+          <button type="button" class="blue">Open [https://t.me/Game_TournamentZone](https://t.me/Game_TournamentZone)</button>
+        </a>
+      </div></div>
+    </section>
+
+    <!-- ADMIN -->
+    <section id="sec-admin" class="section">
+      <div class="card"><div class="card-body">
+        <h3>Admin Mode & Payment Settings</h3>
+        <div class="form-grid">
+          <input id="adminPinInput" type="password" placeholder="Admin PIN (default: 1234)" />
+          <button type="button" class="primary" onclick="toggleAdmin()">Unlock / Lock Admin</button>
+        </div>
+        <div id="adminControls" style="display:none;">
+          <div class="form-grid">
+            <input id="payTelebirr" placeholder="Telebirr Number" />
+            <input id="payCbe" placeholder="CBE Account" />
+          </div>
+          <button type="button" class="blue" onclick="savePaymentSettings()">Save Payment Settings</button>
+
+          <h4 style="margin:16px 0 6px;">Publish Community Post & Notification</h4>
+          <div class="form-grid">
+            <div>
+              <label for="postTitle">Title / ርዕስ</label>
+              <input id="postTitle" placeholder="ለምሳሌ: DLS Round 1 Deadline" />
+            </div>
+            <div>
+              <label for="postDeadline">Finish By / እስከ መቼ (አማራጭ)</label>
+              <input id="postDeadline" placeholder="ለምሳሌ: ቅዳሜ 8:00 PM EAT" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label for="postBody">Message / ማስታወቂያ</label>
+              <textarea id="postBody" placeholder="ለተጠቃሚዎች የሚደርስ ወሳኝ መልዕክት ይጻፉ..."></textarea>
+            </div>
+          </div>
+          <button type="button" class="primary" onclick="publishCommunityPost()">Post & Notify Users</button>
+
+          <h4 style="margin:16px 0 6px;">Pending Registrations (Approve to Join)</h4>
+          <div id="pendingRegs"></div>
+          <h4 style="margin:14px 0 6px;">Pending Scores (Approve to Standings)</h4>
+          <div id="pendingScores"></div>
+        </div>
+      </div></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button type="button" class="active" data-tab="home" onclick="switchTab('home', this)">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+      <span>Home</span>
+    </button>
+    <button type="button" data-tab="posts" onclick="switchTab('posts', this)">
+      <span class="nav-dot" id="postsDot">0</span>
+      <svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Posts</span>
+    </button>
+    <button type="button" data-tab="standings" onclick="switchTab('standings', this)">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+      <span>Table</span>
+    </button>
+    <button type="button" data-tab="chat" onclick="switchTab('chat', this)">
+      <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <span>Chat</span>
+    </button>
+    <button type="button" data-tab="telegram" onclick="switchTab('telegram', this)">
+      <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+      <span>TG</span>
+    </button>
+    <button type="button" data-tab="admin" onclick="switchTab('admin', this)">
+      <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7l7-4z"/></svg>
+      <span>Admin</span>
+    </button>
+  </nav>
+
+  <!-- PROFILE MODAL (PHONE OPTIONAL) -->
+  <div class="modal-backdrop" id="profileModal">
+    <div class="modal">
+      <div class="row" style="margin-bottom:10px;">
+        <h3 style="margin:0;">የጨዋታ ስምህን አስገባ (Profile)</h3>
+        <button type="button" onclick="closeModal('profileModal')">X</button>
+      </div>
+      <p style="color:var(--muted);font-size:12px;margin-top:0;">ቻት ላይ፣ ኮሜንት ላይ እና ውድድር ሲቀላቀሉ በዚህ ስም ይታያሉ። የስልክ ቁጥር አማራጭ ነው።</p>
+      <div class="form-grid">
+        <div>
+          <label for="profGameName">In-Game Name / ስም</label>
+          <input id="profGameName" placeholder="ለምሳሌ: Dawit_DLS" />
+        </div>
+        <div>
+          <label for="profPhone">Phone / Telebirr (አማራጭ)</label>
+          <input id="profPhone" placeholder="አለማስገባት ይቻላል" />
+        </div>
+      </div>
+      <div class="error-text" id="profError"></div>
+      <button type="button" class="primary" style="width:100%;" onclick="saveProfile()">Save / አስቀምጥ</button>
+    </div>
+  </div>
+
+  <!-- TOURNAMENT COMMENTS MODAL -->
+  <div class="modal-backdrop" id="commentsModal">
+    <div class="modal">
+      <div class="row">
+        <h3 id="commentsTitle" style="margin:0;">Tournament Comments</h3>
+        <button type="button" onclick="closeModal('commentsModal')">X</button>
+      </div>
+      <div class="comment-list" id="commentsList"></div>
+      <div class="row">
+        <input id="commentInput" maxlength="220" placeholder="ኮሜንት ይጻፉ..." onkeydown="if(event.key==='Enter')addComment()" />
+        <button type="button" class="primary" onclick="addComment()">Post</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JOIN / PAYMENT MODAL -->
+  <div class="modal-backdrop" id="joinModal">
+    <div class="modal">
+      <div class="row"><h3 id="joinTitle" style="margin:0;">Join Tournament</h3><button type="button" onclick="closeModal('joinModal')">X</button></div>
+      <p id="joinPayInfo" style="color:var(--muted);font-size:13px;"></p>
+      <input id="joinTxId" placeholder="Transaction ID / Sender Phone" style="margin-bottom:10px;" />
+      <button type="button" class="primary" style="width:100%;" onclick="submitJoinRequest()">Submit Payment Proof</button>
+    </div>
+  </div>
+
+  <!-- ADD/EDIT TOURNAMENT MODAL -->
+  <div class="modal-backdrop" id="tourneyModal">
+    <div class="modal">
+      <div class="row"><h3 style="margin:0;">Tournament Setup</h3><button type="button" onclick="closeModal('tourneyModal')">X</button></div>
+      <div class="form-grid" style="margin-top:10px;">
+        <div>
+          <label for="tTitle">Title / የውድድር ስም</label>
+          <input id="tTitle" placeholder="ለምሳሌ: DLS Tournament" />
+        </div>
+        <div>
+          <label for="tGame">Game Category</label>
+          <select id="tGame">
+            <option value="DLS">DLS</option><option value="eFootball">eFootball</option><option value="FC">FC</option><option value="PUBG">PUBG</option>
+          </select>
+        </div>
+        <div>
+          <label for="tFee">Entry Fee (ETB)</label>
+          <input id="tFee" type="number" value="50" />
+        </div>
+        <div>
+          <label for="tPrize">Prize / Reward (ሽልማት)</label>
+          <input id="tPrize" placeholder="ለምሳሌ: 600 ETB" />
+        </div>
+        <div>
+          <label for="tMax">Max Players</label>
+          <input id="tMax" type="number" value="16" />
+        </div>
+        <div>
+          <label for="tStart">Start Date & Time</label>
+          <input id="tStart" type="datetime-local" />
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="tDesc">Description / መግለጫ</label>
+          <textarea id="tDesc" placeholder="የውድድሩን ህጎች ወይም ማሳሰቢያ ይጻፉ..."></textarea>
+        </div>
+        <div style="grid-column: 1 / -1;">
+          <label for="tBanner">Tournament Banner Photo</label>
+          <input id="tBanner" type="file" accept="image/*" />
+        </div>
+      </div>
+      <button type="button" class="primary" style="width:100%;" onclick="saveTournament()">Save Tournament</button>
+    </div>
+  </div>
+
+  <!-- SCORE MODAL -->
+  <div class="modal-backdrop" id="scoreModal">
+    <div class="modal">
+      <div class="row"><h3 style="margin:0;">Submit Match Score</h3><button type="button" onclick="closeModal('scoreModal')">X</button></div>
+      <div class="form-grid" style="margin-top:10px;">
+        <input id="scHome" placeholder="Home Player" />
+        <input id="scHomeGoals" type="number" min="0" placeholder="Home Goals" />
+        <input id="scAway" placeholder="Away Player" />
+        <input id="scAwayGoals" type="number" min="0" placeholder="Away Goals" />
+      </div>
+      <button type="button" class="blue" style="width:100%;" onclick="submitScore()">Send for Admin Approval</button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "gtz_state_v5";
+    const memoryStore = {};
+    let isAdmin = false, activeJoinTourneyId = null, activeCommentTourneyId = null, editingTourneyId = null, pendingAction = null;
+    let bannerDismissedId = null;
+
+    function readStorage(k) { try { return localStorage.getItem(k); } catch (_) { return memoryStore[k] || null; } }
+    function writeStorage(k, v) { try { localStorage.setItem(k, v); } catch (_) { memoryStore[k] = v; } }
+
+    const defaultState = {
+      profile: { gameName: "", phone: "" },
+      payment: { telebirr: "09XXXXXXXX", cbe: "1000XXXXXXXXX" },
+      lastSeenPostCount: 0,
+      posts: [
+        {
+          id: "p-1",
+          title: "Welcome to Game Tournament Zone",
+          deadline: "ሁሉም ተጫዋቾች ስም ያዘጋጁ",
+          body: "ጨዋታዎችን በሰዓቱ ጨርሱ፣ ስኮር አስገቡ እና Admin ሲያጸድቀው በደረጃ ሰንጠረዥ ይታያል።",
+          time: new Date().toLocaleString()
+        }
+      ],
+      tournaments: [
+        { id: "t-dls", title: "DLS Tournament", game: "DLS", fee: 50, prize: "600 ETB", description: "16 ተጫዋቾች፣ የክፍያ ማረጋገጫ ያስፈልጋል።", maxPlayers: 16, startAt: Date.now() + 86400000, banner: "", approvedPlayers: [], comments: [] },
+        { id: "t-ef", title: "eFootball Tournament", game: "eFootball", fee: 50, prize: "600 ETB", description: "Standard match settings እና Admin approved scores።", maxPlayers: 16, startAt: Date.now() + 172800000, banner: "", approvedPlayers: [], comments: [] },
+        { id: "t-fc", title: "FC Tournament", game: "FC", fee: 70, prize: "850 ETB", description: "ለ FC ተጫዋቾች የተዘጋጀ ውድድር።", maxPlayers: 16, startAt: Date.now() + 259200000, banner: "", approvedPlayers: [], comments: [] },
+        { id: "t-pubg", title: "PUBG Tournament", game: "PUBG", fee: 30, prize: "350 ETB", description: "Custom room ID/Password ለተረጋገጡ ተመዝጋቢዎች።", maxPlayers: 16, startAt: Date.now() + 345600000, banner: "", approvedPlayers: [], comments: [] }
+      ],
+      pendingRegistrations: [], pendingScores: [], standings: {},
+      chat: [{ user: "Admin", text: "እንኳን ወደ Game Tournament Zone በደህና መጡ!", time: new Date().toLocaleTimeString() }]
+    };
+
+    function loadState() {
+      try { const raw = readStorage(STORAGE_KEY); return raw ? Object.assign({}, defaultState, JSON.parse(raw)) : JSON.parse(JSON.stringify(defaultState)); }
+      catch (_) { return JSON.parse(JSON.stringify(defaultState)); }
+    }
+    let state = loadState();
+    function saveState() { writeStorage(STORAGE_KEY, JSON.stringify(state)); }
+    function toggleTheme() { document.body.classList.toggle("light"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+      document.getElementById("sec-" + tab).classList.add("active");
+      document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (tab === "posts") { markPostsRead(); renderPosts(); }
+      if (tab === "standings") renderStandings();
+      if (tab === "chat") renderChat();
+      if (tab === "admin") renderAdmin();
+    }
+
+    function openProfileModal(afterAction = null) {
+      pendingAction = afterAction;
+      document.getElementById("profGameName").value = (state.profile && state.profile.gameName) || "";
+      document.getElementById("profPhone").value = (state.profile && state.profile.phone) || "";
+      document.getElementById("profError").textContent = "";
+      document.getElementById("profileModal").classList.add("open");
+    }
+
+    function saveProfile() {
+      const gameName = document.getElementById("profGameName").value.trim();
+      const phone = document.getElementById("profPhone").value.trim();
+      if (!gameName) { document.getElementById("profError").textContent = "እባክህ የጨዋታ ስምህን አስገባ።"; return; }
+      state.profile = { gameName, phone };
+      saveState(); updateProfileUI(); closeModal("profileModal");
+      if (pendingAction) { const fn = pendingAction; pendingAction = null; fn(); }
+    }
+
+    function updateProfileUI() {
+      const status = document.getElementById("userStatus");
+      const btn = document.getElementById("btnSetName");
+      if (state.profile && state.profile.gameName) {
+        const phoneText = state.profile.phone ? ` • ${state.profile.phone}` : "";
+        status.textContent = `Player: ${state.profile.gameName}${phoneText}`;
+        btn.textContent = state.profile.gameName;
+      } else {
+        status.textContent = "Guest / ስም አልተገባም";
+        btn.textContent = "Set Name / ስም";
+      }
+    }
+
+    function ensureName(callback) {
+      if (state.profile && state.profile.gameName) { callback(); return; }
+      openProfileModal(callback);
+    }
+
+    function enableBrowserNotifications() {
+      if (!("Notification" in window)) { alert("ይህ ብራውዘር Browser Notification አይደግፍም፤ In-App Banner ግን ይሰራል።"); return; }
+      Notification.requestPermission().then(p => alert(p === "granted" ? "Notification ተፈቅዷል።" : "Notification አልተፈቀደም።"));
+    }
+
+    function renderNotifications() {
+      const unread = Math.max(0, state.posts.length - (state.lastSeenPostCount || 0));
+      const dot = document.getElementById("postsDot");
+      dot.textContent = String(unread);
+      dot.classList.toggle("show", unread > 0);
+
+      const latest = state.posts[0];
+      const banner = document.getElementById("latestNotifBanner");
+      if (!latest || bannerDismissedId === latest.id) { banner.classList.remove("show"); return; }
+      document.getElementById("notifBannerTitle").textContent = `📢 ${latest.title}`;
+      document.getElementById("notifBannerText").textContent = latest.body;
+      document.getElementById("notifBannerMeta").textContent = `${latest.deadline ? "Deadline: " + latest.deadline + " • " : ""}${latest.time}`;
+      banner.classList.add("show");
+    }
+
+    function dismissNotifBanner() {
+      const latest = state.posts[0];
+      if (latest) bannerDismissedId = latest.id;
+      document.getElementById("latestNotifBanner").classList.remove("show");
+    }
+
+    function markPostsRead() {
+      state.lastSeenPostCount = state.posts.length;
+      saveState();
+      renderNotifications();
+    }
+
+    function publishCommunityPost() {
+      const title = document.getElementById("postTitle").value.trim();
+      const deadline = document.getElementById("postDeadline").value.trim();
+      const body = document.getElementById("postBody").value.trim();
+      if (!title || !body) { alert("ርዕስ እና መልዕክት ያስገቡ።"); return; }
+      const post = { id: "p-" + Date.now(), title, deadline, body, time: new Date().toLocaleString() };
+      state.posts.unshift(post);
+      bannerDismissedId = null;
+      saveState();
+      document.getElementById("postTitle").value = "";
+      document.getElementById("postDeadline").value = "";
+      document.getElementById("postBody").value = "";
+      renderNotifications();
+      renderPosts();
+      if ("Notification" in window && Notification.permission === "granted") {
+        try { new Notification(title, { body: deadline ? `${body} (${deadline})` : body }); } catch (_) {}
+      }
+      alert("ፖስቱ ተለጥፏል፤ ለተጠቃሚዎች በ Banner እና በ Posts ታብ ይታያል።");
+    }
+
+    function renderPosts() {
+      const box = document.getElementById("communityPostsList");
+      box.innerHTML = state.posts.length
+        ? state.posts.map(p => `
+            <div class="post-card">
+              <div class="row"><strong>${escapeHtml(p.title)}</strong><small style="color:var(--muted);">${escapeHtml(p.time)}</small></div>
+              ${p.deadline ? `<div class="badge" style="margin-top:6px;color:#fde68a;">Deadline: ${escapeHtml(p.deadline)}</div>` : ""}
+              <p class="desc" style="color:var(--text);margin-top:8px;">${escapeHtml(p.body)}</p>
+            </div>`).join("")
+        : `<p style="color:var(--muted);">No community posts yet.</p>`;
+    }
+
+    function formatCountdown(ms) {
+      const diff = ms - Date.now();
+      if (diff <= 0) return "LIVE / ጀምሯል";
+      const s = Math.floor(diff / 1000);
+      return `${Math.floor(s / 86400)}d ${Math.floor((s % 86400) / 3600)}h ${Math.floor((s % 3600) / 60)}m ${s % 60}s`;
+    }
+
+    function renderHome() {
+      const filter = document.getElementById("gameFilter").value;
+      const list = state.tournaments.filter(t => filter === "ALL" || t.game === filter);
+      const myName = state.profile ? state.profile.gameName : "";
+      document.getElementById("tournamentGrid").innerHTML = list.map(t => {
+        const count = t.approvedPlayers.length, isFull = count >= t.maxPlayers;
+        const isConfirmed = myName && t.approvedPlayers.includes(myName);
+        const isPending = myName && state.pendingRegistrations.some(r => r.tourneyId === t.id && r.player === myName);
+        const cCount = (t.comments || []).length;
+        let actionBtn = `<button type="button" class="primary" onclick="openJoinModal('${t.id}')">Join</button>`;
+        if (isConfirmed) actionBtn = `<span class="badge ok">Confirmed</span>`;
+        else if (isPending) actionBtn = `<span class="badge">Pending Approval</span>`;
+        else if (isFull) actionBtn = `<button type="button" disabled>FULL / ሞልቷል</button>`;
+        const adminBtns = isAdmin ? `<div class="row" style="margin-top:10px;"><button type="button" onclick="openTourneyModal('${t.id}')">Edit</button><button type="button" class="danger" onclick="deleteTournament('${t.id}')">Delete</button></div>` : "";
+        const bannerEl = t.banner ? `<img class="banner" src="${t.banner}" alt="${escapeHtml(t.title)}" />` : `<div class="banner-placeholder">${escapeHtml(t.game)} TOURNAMENT</div>`;
+        const descEl = t.description ? `<p class="desc">${escapeHtml(t.description)}</p>` : "";
+        return `
+          <div class="card">
+            ${bannerEl}
+            <div class="card-body">
+              <div class="row">
+                <strong>${escapeHtml(t.title)}</strong>
+                <span class="badge ${isFull ? "full" : ""}">${count}/${t.maxPlayers} ${isFull ? "FULL" : ""}</span>
+              </div>
+              ${descEl}
+              <div class="meta-grid">
+                <div class="meta-box"><span>Entry Fee</span><b>${t.fee} ETB</b></div>
+                <div class="meta-box"><span>Prize / Reward</span><b class="prize">${escapeHtml(t.prize || "TBA")}</b></div>
+              </div>
+              <div class="countdown" data-start="${t.startAt}">${formatCountdown(t.startAt)}</div>
+              <div class="row">
+                <button type="button" onclick="openCommentsModal('${t.id}')">Comments (${cCount})</button>
+                ${actionBtn}
+              </div>
+              ${adminBtns}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function openCommentsModal(id) {
+      activeCommentTourneyId = id;
+      const t = state.tournaments.find(x => x.id === id);
+      document.getElementById("commentsTitle").textContent = `${t ? t.title : "Tournament"} Comments`;
+      document.getElementById("commentInput").value = "";
+      renderCommentsList();
+      document.getElementById("commentsModal").classList.add("open");
+    }
+
+    function renderCommentsList() {
+      const t = state.tournaments.find(x => x.id === activeCommentTourneyId);
+      const list = (t && t.comments) || [];
+      document.getElementById("commentsList").innerHTML = list.length
+        ? list.map(c => `<div class="comment-item"><div class="msg-head"><b>${escapeHtml(c.user)}</b><span>${escapeHtml(c.time)}</span></div><div>${escapeHtml(c.text)}</div></div>`).join("")
+        : `<p style="color:var(--muted);font-size:12.5px;">ገና ኮሜንት የለም። የመጀመሪያውን ይጻፉ!</p>`;
+    }
+
+    function addComment() {
+      ensureName(() => {
+        const input = document.getElementById("commentInput");
+        const text = input.value.trim();
+        const t = state.tournaments.find(x => x.id === activeCommentTourneyId);
+        if (!text || !t) return;
+        if (!t.comments) t.comments = [];
+        t.comments.push({ user: state.profile.gameName, text, time: new Date().toLocaleTimeString() });
+        input.value = "";
+        saveState();
+        renderCommentsList();
+        renderHome();
+      });
+    }
+
+    function openTourneyModal(id = null) {
+      editingTourneyId = id;
+      const t = state.tournaments.find(x => x.id === id);
+      document.getElementById("tTitle").value = t ? t.title : "";
+      document.getElementById("tGame").value = t ? t.game : "DLS";
+      document.getElementById("tFee").value = t ? t.fee : 50;
+      document.getElementById("tPrize").value = t ? (t.prize || "") : "";
+      document.getElementById("tMax").value = t ? t.maxPlayers : 16;
+      document.getElementById("tStart").value = t ? new Date(t.startAt).toISOString().slice(0, 16) : "";
+      document.getElementById("tDesc").value = t ? (t.description || "") : "";
+      document.getElementById("tBanner").value = "";
+      document.getElementById("tourneyModal").classList.add("open");
+    }
+
+    function saveTournament() {
+      const title = document.getElementById("tTitle").value.trim() || "Tournament";
+      const game = document.getElementById("tGame").value;
+      const fee = Number(document.getElementById("tFee").value) || 0;
+      const prize = document.getElementById("tPrize").value.trim();
+      const maxPlayers = Number(document.getElementById("tMax").value) || 16;
+      const startVal = document.getElementById("tStart").value;
+      const startAt = startVal ? new Date(startVal).getTime() : Date.now() + 86400000;
+      const description = document.getElementById("tDesc").value.trim();
+      const file = document.getElementById("tBanner").files[0];
+      const commit = (bannerData) => {
+        if (editingTourneyId) {
+          const t = state.tournaments.find(x => x.id === editingTourneyId);
+          if (t) { Object.assign(t, { title, game, fee, prize, maxPlayers, startAt, description }); if (bannerData) t.banner = bannerData; }
+        } else {
+          state.tournaments.push({ id: "t-" + Date.now(), title, game, fee, prize, description, maxPlayers, startAt, banner: bannerData || "", approvedPlayers: [], comments: [] });
+        }
+        saveState(); renderHome(); renderStandingsSelect(); closeModal("tourneyModal");
+      };
+      if (file) { const r = new FileReader(); r.onload = () => commit(r.result); r.readAsDataURL(file); } else commit(null);
+    }
+
+    function deleteTournament(id) { state.tournaments = state.tournaments.filter(t => t.id !== id); saveState(); renderHome(); renderStandingsSelect(); }
+
+    function openJoinModal(id) {
+      ensureName(() => {
+        const t = state.tournaments.find(x => x.id === id);
+        if (!t || t.approvedPlayers.length >= t.maxPlayers) return;
+        activeJoinTourneyId = id;
+        document.getElementById("joinTitle").textContent = `Join ${t.title}`;
+        const prizePart = t.prize ? ` | Prize: ${t.prize}` : "";
+        document.getElementById("joinPayInfo").textContent = `Amount: ${t.fee} ETB${prizePart} | Telebirr: ${state.payment.telebirr} | CBE: ${state.payment.cbe}`;
+        document.getElementById("joinTxId").value = (state.profile && state.profile.phone) || "";
+        document.getElementById("joinModal").classList.add("open");
+      });
+    }
+
+    function submitJoinRequest() {
+      const txId = document.getElementById("joinTxId").value.trim();
+      const t = state.tournaments.find(x => x.id === activeJoinTourneyId);
+      if (!txId || !t) return;
+      state.pendingRegistrations.push({ id: "reg-" + Date.now(), tourneyId: t.id, tourneyTitle: t.title, player: state.profile.gameName, txId });
+      saveState(); closeModal("joinModal"); renderHome(); alert("ጥያቄዎ ተልኳል። Admin ሲያጸድቀው Confirmed ይሆናል።");
+    }
+
+    function renderStandingsSelect() {
+      document.getElementById("standingsTourney").innerHTML = state.tournaments.map(t => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join("");
+    }
+    function ensureTable(tid) { if (!state.standings[tid]) state.standings[tid] = {}; return state.standings[tid]; }
+
+    function renderStandings() {
+      const tid = document.getElementById("standingsTourney").value;
+      const rows = Object.entries(ensureTable(tid)).map(([player, s]) => ({ player, ...s, gd: s.gf - s.ga })).sort((a, b) => b.pts - a.pts || b.gd - a.gd || b.gf - a.gf);
+      document.getElementById("standingsBody").innerHTML = rows.length
+        ? rows.map((r, i) => `<tr><td>${i + 1}</td><td>${escapeHtml(r.player)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf}</td><td>${r.ga}</td><td>${r.gd > 0 ? "+" + r.gd : r.gd}</td><td><b>${r.pts}</b></td></tr>`).join("")
+        : `<tr><td colspan="10" style="color:var(--muted);">No approved match results yet.</td></tr>`;
+      const t = state.tournaments.find(x => x.id === tid);
+      const players = t ? t.approvedPlayers : [];
+      const fixtures = [];
+      for (let i = 0; i < players.length; i += 2) if (players[i + 1]) fixtures.push(`${escapeHtml(players[i])} vs ${escapeHtml(players[i + 1])}`);
+      document.getElementById("fixturesList").innerHTML = fixtures.length ? fixtures.map(f => `<div class="queue-item">${f}</div>`).join("") : `<p style="color:var(--muted);font-size:13px;">Approved players appear here as fixtures.</p>`;
+    }
+
+    function openScoreModal() { ensureName(() => { document.getElementById("scHome").value = (state.profile && state.profile.gameName) || ""; document.getElementById("scoreModal").classList.add("open"); }); }
+    function submitScore() {
+      const tid = document.getElementById("standingsTourney").value, home = document.getElementById("scHome").value.trim(), away = document.getElementById("scAway").value.trim();
+      const hg = Number(document.getElementById("scHomeGoals").value), ag = Number(document.getElementById("scAwayGoals").value);
+      if (!home || !away || Number.isNaN(hg) || Number.isNaN(ag)) return;
+      state.pendingScores.push({ id: "sc-" + Date.now(), tid, home, away, hg, ag });
+      saveState(); closeModal("scoreModal"); alert("Score ለ Admin ማረጋገጫ ተልኳል።");
+    }
+
+    function renderChat() {
+      const box = document.getElementById("chatBox");
+      box.innerHTML = state.chat.map(m => `<div class="msg"><div class="msg-head"><b>${escapeHtml(m.user)}</b><span>${escapeHtml(m.time)}</span></div><div>${escapeHtml(m.text)}</div></div>`).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+    function sendChat() {
+      ensureName(() => {
+        const input = document.getElementById("chatInput"), text = input.value.trim();
+        if (!text) return;
+        state.chat.push({ user: state.profile.gameName, text, time: new Date().toLocaleTimeString() });
+        input.value = ""; saveState(); renderChat();
+      });
+    }
+
+    function toggleAdmin() {
+      const pin = document.getElementById("adminPinInput").value;
+      if (!isAdmin && pin !== "1234") { alert("PIN የተሳሳተ ነው (default: 1234)"); return; }
+      isAdmin = !isAdmin;
+      document.getElementById("adminControls").style.display = isAdmin ? "block" : "none";
+      document.getElementById("btnAddTourney").style.display = isAdmin ? "inline-block" : "none";
+      document.getElementById("payTelebirr").value = state.payment.telebirr;
+      document.getElementById("payCbe").value = state.payment.cbe;
+      renderHome(); renderAdmin();
+    }
+    function savePaymentSettings() { state.payment.telebirr = document.getElementById("payTelebirr").value.trim(); state.payment.cbe = document.getElementById("payCbe").value.trim(); saveState(); alert("Payment settings ተቀምጠዋል።"); }
+
+    function renderAdmin() {
+      if (!isAdmin) return;
+      document.getElementById("pendingRegs").innerHTML = state.pendingRegistrations.length
+        ? state.pendingRegistrations.map(r => `<div class="queue-item"><span><b>${escapeHtml(r.player)}</b> -> ${escapeHtml(r.tourneyTitle)} (TX: ${escapeHtml(r.txId)})</span><div><button type="button" class="primary" onclick="approveReg('${r.id}')">Approve</button><button type="button" class="danger" onclick="rejectReg('${r.id}')">Reject</button></div></div>`).join("")
+        : `<p style="color:var(--muted);font-size:13px;">No pending registrations.</p>`;
+      document.getElementById("pendingScores").innerHTML = state.pendingScores.length
+        ? state.pendingScores.map(s => `<div class="queue-item"><span><b>${escapeHtml(s.home)}</b> ${s.hg} - ${s.ag} <b>${escapeHtml(s.away)}</b></span><div><button type="button" class="primary" onclick="approveScore('${s.id}')">Approve</button><button type="button" class="danger" onclick="rejectScore('${s.id}')">Reject</button></div></div>`).join("")
+        : `<p style="color:var(--muted);font-size:13px;">No pending scores.</p>`;
+    }
+
+    function approveReg(id) {
+      const idx = state.pendingRegistrations.findIndex(r => r.id === id);
+      if (idx === -1) return;
+      const r = state.pendingRegistrations[idx], t = state.tournaments.find(x => x.id === r.tourneyId);
+      if (t && t.approvedPlayers.length < t.maxPlayers && !t.approvedPlayers.includes(r.player)) t.approvedPlayers.push(r.player);
+      state.pendingRegistrations.splice(idx, 1); saveState(); renderHome(); renderAdmin();
+    }
+    function rejectReg(id) { state.pendingRegistrations = state.pendingRegistrations.filter(r => r.id !== id); saveState(); renderAdmin(); }
+
+    function applyMatch(table, player, gf, ga) {
+      if (!table[player]) table[player] = { p: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0, pts: 0 };
+      const s = table[player]; s.p += 1; s.gf += gf; s.ga += ga;
+      if (gf > ga) { s.w += 1; s.pts += 3; } else if (gf === ga) { s.d += 1; s.pts += 1; } else s.l += 1;
+    }
+    function approveScore(id) {
+      const idx = state.pendingScores.findIndex(s => s.id === id);
+      if (idx === -1) return;
+      const s = state.pendingScores[idx], table = ensureTable(s.tid);
+      applyMatch(table, s.home, s.hg, s.ag); applyMatch(table, s.away, s.ag, s.hg);
+      state.pendingScores.splice(idx, 1); saveState(); renderStandings(); renderAdmin();
+    }
+    function rejectScore(id) { state.pendingScores = state.pendingScores.filter(s => s.id !== id); saveState(); renderAdmin(); }
+
+    setInterval(() => document.querySelectorAll(".countdown").forEach(el => { el.textContent = formatCountdown(Number(el.dataset.start)); }), 1000);
+    updateProfileUI(); renderNotifications(); renderStandingsSelect(); renderHome();
+  </script>
+</body>
+</html>
