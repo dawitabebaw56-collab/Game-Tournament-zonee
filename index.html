@@ -19,17 +19,19 @@
     * { box-sizing: border-box; }
     body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 92px; }
     header { position: sticky; top: 0; z-index: 50; background: var(--card); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .brand h1 { margin: 0; font-size: 16px; cursor: pointer; user-select: none; }
+    .brand h1 { margin: 0; font-size: 16px; user-select: none; }
     .brand small { color: var(--muted); font-size: 11px; }
     .profile-pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); font-size: 12px; font-weight: 700; }
     .avatar-dot { width: 22px; height: 22px; border-radius: 999px; background: var(--accent); color: #052e16; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; }
+    .player-avatar { width: 34px; height: 34px; border-radius: 999px; object-fit: cover; border: 1px solid var(--border); background: var(--card-2); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; color: var(--text); flex-shrink: 0; }
     .header-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     button { border: 1px solid var(--border); background: var(--card-2); color: var(--text); padding: 7px 11px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; }
     button.primary { background: var(--accent); color: #052e16; border: none; }
     button.blue { background: var(--accent-2); color: #fff; border: none; }
+    button.warn { background: var(--warn); color: #111827; border: none; }
     button.danger { background: var(--danger); color: #fff; border: none; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
-    main { max-width: 980px; margin: 14px auto; padding: 0 12px; }
+    main { max-width: 1040px; margin: 14px auto; padding: 0 12px; }
     .section { display: none; }
     .section.active { display: block; }
     .toolbar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; align-items: center; }
@@ -43,6 +45,12 @@
     .promo-strip { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 12px; }
     @media (min-width: 720px) { .promo-strip { grid-template-columns: repeat(2, 1fr); } }
     .promo-card { background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent-2); border-radius: 10px; padding: 10px 12px; }
+    .top-action-row { display: grid; grid-template-columns: 136px 1fr; gap: 10px; margin-bottom: 12px; align-items: stretch; }
+    @media (max-width: 520px) { .top-action-row { grid-template-columns: 120px 1fr; gap: 8px; } }
+    .wallet-compact { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
+    .hero-1v1-btn { width: 100%; border: none; border-radius: 14px; padding: 14px 16px; background: linear-gradient(135deg, #2563eb, #16a34a); color: #fff; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; }
+    .hero-1v1-btn span:first-child { font-size: 16px; font-weight: 800; display: block; }
+    .hero-1v1-btn small { display: block; font-size: 11.5px; opacity: 0.92; font-weight: 500; }
     .grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
@@ -51,43 +59,75 @@
     .card-body { padding: 13px; }
     .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .badge { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--border); white-space: nowrap; }
-    .badge.full { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .badge.full, .badge.elim { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
     .badge.ok { background: rgba(34, 197, 94, 0.2); color: #86efac; }
     .badge.pend { background: rgba(245, 158, 11, 0.2); color: #fde68a; }
+    .badge.champ { background: rgba(245, 158, 11, 0.25); color: #fde68a; border-color: rgba(245, 158, 11, 0.6); font-weight: 800; }
     .desc { margin: 7px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
     .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
     .meta-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 9px; padding: 7px 9px; font-size: 12px; }
     .meta-box span { display: block; color: var(--muted); font-size: 10.5px; }
     .meta-box b.prize { color: #86efac; }
+    .prize-sub { margin: 0 0 10px; font-size: 11.5px; color: var(--muted); }
     .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0 14px; }
     @media (min-width: 640px) { .stats-grid { grid-template-columns: repeat(4, 1fr); } }
     .stat-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px; }
     .stat-card small { display: block; color: var(--muted); font-size: 11px; }
     .stat-card b { font-size: 18px; color: var(--accent); }
-    .countdown { margin: 8px 0 10px; padding: 6px 9px; border-radius: 8px; background: var(--card-2); font-size: 12px; color: var(--warn); font-weight: 700; }
+    .adm-wrap { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 820px) { .adm-wrap.open { grid-template-columns: 200px 1fr; } }
+    .adm-side { background: var(--card-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px; display: flex; flex-direction: column; gap: 4px; height: fit-content; }
+    .adm-side.closed { display: none; }
+    .adm-btn { width: 100%; text-align: left; background: transparent; border: 1px solid transparent; }
+    .adm-btn.active { background: var(--accent-2); color: #fff; }
+    .adm-pane { display: none; }
+    .adm-pane.active { display: block; }
+    .countdown { margin: 8px 0 10px; padding: 6px 9px; border-radius: 8px; background: var(--card-2); font-size: 12px; color: var(--warn); font-weight: 700; display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
     .ko-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
     .ko-status { font-size: 12px; font-weight: 700; margin-top: 4px; }
     .ko-win { color: #86efac; }
     .ko-out { color: #fca5a5; }
+    /* Champion Banner */
+    .champion-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(34, 197, 94, 0.18)); border: 1px solid rgba(245, 158, 11, 0.65); border-radius: 14px; padding: 13px 14px; margin-bottom: 12px; }
+    .champion-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #fde68a; text-transform: uppercase; }
+    .champion-name { font-size: 18px; font-weight: 900; margin: 4px 0 2px; color: #fff; }
+    body.light .champion-name { color: #0f172a; }
+    /* Accordion Rounds + Next Matchup */
+    .next-matchup-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; }
+    .next-matchup-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
+    .next-matchup-vs { color: var(--danger); font-weight: 900; margin: 0 6px; }
+    .round-acc { background: var(--card); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; overflow: hidden; }
+    .round-acc-head { width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--card-2); border: none; border-radius: 0; font-size: 13px; font-weight: 700; text-align: left; }
+    .round-acc-body { display: none; padding: 8px 10px; }
+    .round-acc.open .round-acc-body { display: block; }
+    .round-pair-row { padding: 8px 4px; border-bottom: 1px solid var(--border); }
+    .round-pair-row:last-child { border-bottom: none; }
+    .round-pair-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
+    .round-pair-winner { color: #86efac; font-weight: 700; }
+    /* Chat + Reply */
     .chat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
-    .msg { background: var(--card-2); padding: 8px 10px; border-radius: 10px; font-size: 13px; }
-    .msg-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 3px; gap: 6px; }
+    .msg { background: var(--card-2); padding: 8px 10px; border-radius: 10px; font-size: 13px; transition: box-shadow 0.25s; }
+    .msg.flash { box-shadow: 0 0 0 2px var(--accent-2); }
+    .msg-head { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 3px; gap: 6px; align-items: center; }
+    .reply-chip { display: none; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; margin-bottom: 6px; border-radius: 8px; background: var(--card-2); border-left: 3px solid var(--accent-2); font-size: 12px; }
+    .reply-chip.show { display: flex; }
+    .reply-quote { padding: 5px 8px; margin-bottom: 5px; border-radius: 6px; background: rgba(59, 130, 246, 0.14); border-left: 2px solid var(--accent-2); font-size: 11.5px; color: var(--muted); cursor: pointer; }
+    .msg-reply-btn { padding: 1px 6px; font-size: 10.5px; border-radius: 6px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 10px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border); background: var(--card-2); color: var(--text); font-size: 13px; font-family: inherit; }
     textarea { min-height: 74px; resize: vertical; }
     .post-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 9px; }
+    .rule-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border); }
     .queue-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .pay-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; background:var(--card-2); border:1px solid var(--border); margin-bottom:6px; }
-    .receipt-thumb { width:100%; max-height:190px; object-fit:contain; border-radius:8px; border:1px solid var(--border); background:#0f172a; margin-top:6px; display:none; }
-    .admin-receipt { max-width:100%; max-height:160px; border-radius:8px; border:1px solid var(--border); margin-top:6px; display:block; }
     .tg-links { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .tg-link-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--accent-2); color: var(--text); text-decoration: none; font-size: 12px; font-weight: 700; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); z-index: 60; }
-    .bottom-nav button { position: relative; border: none; border-radius: 0; background: transparent; padding: 8px 2px; font-size: 10.5px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .bottom-nav button { position: relative; border: none; border-radius: 0; background: transparent; padding: 8px 2px; font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .bottom-nav button.active { color: var(--accent); background: rgba(34, 197, 94, 0.12); }
-    .bottom-nav svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .nav-dot { position: absolute; top: 5px; right: 18%; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 9.5px; font-weight: 800; display: none; align-items: center; justify-content: center; }
+    .bottom-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .nav-dot { position: absolute; top: 5px; right: 16%; min-width: 15px; height: 15px; padding: 0 4px; border-radius: 999px; background: var(--danger); color: #fff; font-size: 9.5px; font-weight: 800; display: none; align-items: center; justify-content: center; }
     .nav-dot.show { display: flex; }
     .modal-backdrop { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72); display: none; align-items: center; justify-content: center; padding: 14px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
@@ -129,16 +169,23 @@
 
     <!-- HOME -->
     <section id="sec-home" class="section active">
-      <div class="card" style="margin-bottom:12px;"><div class="card-body row">
-        <div>
-          <small style="color:var(--muted);">Wallet Balance</small>
-          <div id="homeBalance" style="font-size:20px;font-weight:800;color:var(--accent);">0 ETB</div>
+      <div class="top-action-row">
+        <div class="wallet-compact">
+          <div>
+            <small style="color:var(--muted);font-size:10px;">Prize Wallet</small>
+            <div id="homeBalance" style="font-size:14px;font-weight:800;color:var(--accent);">0 ETB</div>
+            <small id="homeBalanceMeta" style="color:var(--muted);font-size:9.5px;"></small>
+          </div>
+          <button type="button" class="warn" style="padding:4px 7px;font-size:11px;" onclick="openWalletModal('withdraw')">Withdraw</button>
         </div>
-        <div class="row">
-          <button type="button" class="primary" onclick="openWalletModal('deposit')">Deposit</button>
-          <button type="button" onclick="openWalletModal('withdraw')">Withdraw</button>
-        </div>
-      </div></div>
+        <button type="button" class="hero-1v1-btn" onclick="openOneVOneModal()">
+          <div>
+            <span>⚔️ 1v1 Match Challenge</span>
+            <small>10% Fee • Instant Opponent & Match Chat</small>
+          </div>
+          <span class="badge ok" style="color:#052e16;background:#86efac;border:none;">+ Create</span>
+        </button>
+      </div>
 
       <div class="toolbar">
         <select id="gameFilter" onchange="renderHome()" style="max-width:210px;">
@@ -153,6 +200,29 @@
       </div>
       <div class="promo-strip" id="homeBannersList"></div>
       <div class="grid" id="tournamentGrid"></div>
+
+      <!-- 1V1 MATCHES SECTION -->
+      <div id="oneVOneSection" class="card" style="margin-top:16px;"><div class="card-body">
+        <div class="row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">1v1 Matches (One-on-One • 10% Fee)</h3>
+          <button type="button" class="primary" onclick="openOneVOneModal()">+ Create 1v1</button>
+        </div>
+        <div id="oneVOneList"></div>
+      </div></div>
+    </section>
+
+    <!-- 1V1 DEDICATED TAB -->
+    <section id="sec-1v1" class="section">
+      <div class="card"><div class="card-body">
+        <div class="row" style="margin-bottom:10px;">
+          <div>
+            <h3 style="margin:0;">1v1 Match Arena</h3>
+            <small style="color:var(--muted);">10% Fee • Manual Admin Approval • Match Chat</small>
+          </div>
+          <button type="button" class="primary" onclick="openOneVOneModal()">+ Create 1v1</button>
+        </div>
+        <div id="oneVOneTabList"></div>
+      </div></div>
     </section>
 
     <!-- INVITE -->
@@ -175,8 +245,16 @@
       </div></div>
     </section>
 
-    <!-- POSTS -->
+    <!-- POSTS & GAME RULES -->
     <section id="sec-posts" class="section">
+      <div class="card" style="margin-bottom:14px;"><div class="card-body">
+        <div class="row" style="margin-bottom:10px;">
+          <h3 style="margin:0;">Game Rules (የጨዋታ ህጎች)</h3>
+          <button type="button" class="primary" data-admin-only style="display:none;" onclick="openRuleModal()">+ Add Rule</button>
+        </div>
+        <div id="gameRulesList"></div>
+      </div></div>
+
       <div class="card"><div class="card-body">
         <div class="row" style="margin-bottom:10px;">
           <h3 id="postsHeading" style="margin:0;">Community Posts & Deadlines</h3>
@@ -201,14 +279,15 @@
     <section id="sec-standings" class="section">
       <div class="toolbar">
         <select id="standingsTourney" onchange="renderStandings()" style="max-width:240px;"></select>
-        <button type="button" class="primary" data-admin-only style="display:none;" onclick="openDirectScoreModal()">+ Add Knockout Match</button>
+        <button type="button" class="blue" data-admin-only style="display:none;" onclick="generateNextKnockoutRound()">Generate / Next Round</button>
+        <button type="button" class="primary" data-admin-only style="display:none;" onclick="openDirectScoreModal()">+ Add Match / Score</button>
         <button type="button" data-admin-only style="display:none;" onclick="openRoundConfigModal()">Edit Rounds</button>
       </div>
 
-      <h3 style="margin:8px 0;">Knockout Bracket (ጥሎ ማለፍ)</h3>
+      <h3 style="margin:8px 0;">Knockout Bracket (ጥሎ ማለፍ & Champion)</h3>
       <div id="knockoutResults"></div>
 
-      <h3 style="margin-top:18px;">Registered Players (Table)</h3>
+      <h3 style="margin-top:18px;">Registered Players (Table & Manual Elimination)</h3>
       <div id="registeredTableList"></div>
 
       <h3 id="fixturesHeading" style="margin-top:18px;">Fixtures & Match Chat</h3>
@@ -225,6 +304,10 @@
         <div class="tg-links" id="tgGroupLinksList"></div>
       </div></div>
       <div class="chat-box" id="chatBox"></div>
+      <div class="reply-chip" id="chatReplyChip">
+        <span id="chatReplyText"></span>
+        <button type="button" onclick="clearChatReply()" style="padding:2px 7px;font-size:11px;">×</button>
+      </div>
       <div class="row">
         <input id="chatInput" maxlength="240" placeholder="መልዕክት ይጻፉ..." onkeydown="if(event.key==='Enter')sendChat()" />
         <button type="button" class="primary" id="btnSendChat" onclick="sendChat()">Send</button>
@@ -240,16 +323,18 @@
       </div></div>
     </section>
 
-    <!-- ADMIN -->
+    <!-- ADMIN (STRICTLY OWNER ONLY) -->
     <section id="sec-admin" class="section" data-admin-only style="display:none;">
       <div class="card"><div class="card-body">
-        <h3 id="adminHeading">Admin Mode & All Chats Monitor</h3>
-        <div class="form-grid">
-          <input id="adminPinInput" type="password" inputmode="numeric" maxlength="6" placeholder="Enter 6-digit Admin PIN" />
-          <button type="button" class="primary" onclick="toggleAdmin()">Unlock / Lock Admin</button>
+        <div class="row">
+          <div class="row">
+            <button type="button" onclick="toggleAdmSidebar()">☰ Menu</button>
+            <h3 id="adminHeading" style="margin:0;">Admin Mode & All Chats Monitor</h3>
+          </div>
+          <span class="badge ok">Owner Locked</span>
         </div>
-        <div id="adminControls" style="display:none;">
-          <h4 style="margin:12px 0 6px;">Analytics & Bot Users</h4>
+
+        <div id="adminControls" style="display:none;margin-top:12px;">
           <div class="stats-grid">
             <div class="stat-card"><small>Total Visits</small><b id="statVisits">0</b></div>
             <div class="stat-card"><small>Today Active Users</small><b id="statTodayUsers">0</b></div>
@@ -260,61 +345,93 @@
             <span id="statMeta" style="font-size:12px;color:var(--muted);"></span>
             <button type="button" onclick="refreshAdminStats()">Refresh</button>
           </div>
-          <div id="botUsersList" style="margin-bottom:14px;"></div>
 
-          <h4 style="margin:12px 0 6px;">Pending Wallet Requests (Deposit / Withdraw)</h4>
-          <div id="pendingWalletReqs" style="margin-bottom:14px;"></div>
+          <div class="adm-wrap open" id="admWrap">
+            <aside class="adm-side" id="admSide">
+              <button type="button" class="adm-btn active" onclick="showAdmPane('adm-wallet', this)">Withdraws</button>
+              <button type="button" class="adm-btn" onclick="showAdmPane('adm-regs', this)">Regs & 1v1</button>
+              <button type="button" class="adm-btn" onclick="showAdmPane('adm-users', this)">Users</button>
+              <button type="button" class="adm-btn" onclick="showAdmPane('adm-posts', this)">Posts & Pay</button>
+              <button type="button" class="adm-btn" onclick="showAdmPane('adm-chats', this)">Chats Monitor</button>
+              <button type="button" class="adm-btn" onclick="showAdmPane('adm-admins', this)">Admins</button>
+            </aside>
 
-          <h4 style="margin:12px 0 6px;">Invite Reward Settings</h4>
-          <div class="form-grid">
-            <input id="rewardEditInput" placeholder="e.g. 50 ETB per 5 invites" />
-            <button type="button" class="blue" onclick="saveRewardSetting()">Save Reward</button>
+            <div>
+              <div class="adm-pane active" id="adm-wallet">
+                <h4 style="margin:0 0 6px;">Pending Withdraw Requests (Held Until Paid)</h4>
+                <div id="pendingWalletReqs" style="margin-bottom:14px;"></div>
+                <h4 style="margin:12px 0 6px;">Award Champion / Prize Bonus to Wallet</h4>
+                <div class="form-grid">
+                  <input id="bonusUidInput" inputmode="numeric" placeholder="Winner TG User ID" />
+                  <input id="bonusAmtInput" type="number" min="1" placeholder="Prize Amount (ETB)" />
+                  <button type="button" class="primary" onclick="awardPrizeWallet()">+ Credit Prize</button>
+                </div>
+              </div>
+              <div class="adm-pane" id="adm-regs">
+                <h4 style="margin:0 0 6px;">Pending 1v1 Approvals (10% Fee)</h4>
+                <div id="pendingOneVOneAdmin" style="margin-bottom:14px;"></div>
+                <h4 style="margin:0 0 6px;">Pending Registrations (External Payment)</h4>
+                <div id="pendingRegs" style="margin-bottom:14px;"></div>
+                <h4 style="margin:14px 0 6px;">Pending Knockout Results</h4>
+                <div id="pendingScores"></div>
+              </div>
+              <div class="adm-pane" id="adm-users">
+                <h4 style="margin:0 0 6px;">Bot Users</h4>
+                <div id="botUsersList"></div>
+              </div>
+              <div class="adm-pane" id="adm-posts">
+                <h4 style="margin:0 0 6px;">Invite Reward Settings</h4>
+                <div class="form-grid">
+                  <input id="rewardEditInput" placeholder="e.g. 50 ETB per 5 invites" />
+                  <button type="button" class="blue" onclick="saveRewardSetting()">Save Reward</button>
+                </div>
+                <h4 style="margin:12px 0 6px;">Payment Methods (Add / Delete)</h4>
+                <div class="form-grid">
+                  <input id="payMethodName" placeholder="Method (e.g. Telebirr, CBE)" />
+                  <input id="payMethodValue" placeholder="Account / Number / Wallet" />
+                  <button type="button" class="primary" onclick="addPaymentMethod()">+ Add Method</button>
+                </div>
+                <div id="paymentMethodsList" style="margin-bottom:14px;"></div>
+                <h4 style="margin:12px 0 6px;">Publish Post</h4>
+                <div class="form-grid">
+                  <div><label for="postTitle">Title</label><input id="postTitle" /></div>
+                  <div><label for="postDeadline">Deadline</label><input id="postDeadline" /></div>
+                  <div style="grid-column: 1 / -1;"><label for="postBody">Message</label><textarea id="postBody"></textarea></div>
+                </div>
+                <button type="button" class="primary" onclick="publishCommunityPost()">Post</button>
+              </div>
+              <div class="adm-pane" id="adm-chats">
+                <h4 id="monitorHeading" style="margin:0 0 6px;">All Chats Monitor</h4>
+                <div class="form-grid">
+                  <select id="adminChatScope" onchange="populateAdminChatRooms()">
+                    <option value="global">Global Community Chat</option>
+                    <option value="tournament">Tournament Chats</option>
+                    <option value="match">Match Chats (1v1)</option>
+                  </select>
+                  <select id="adminChatRoomSelect" onchange="renderAdminChatMonitor()"></select>
+                </div>
+                <div class="chat-box" id="adminChatMonitorBox" style="height:240px;"></div>
+                <div class="reply-chip" id="adminReplyChip">
+                  <span id="adminReplyText"></span>
+                  <button type="button" onclick="clearAdminReply()" style="padding:2px 7px;font-size:11px;">×</button>
+                </div>
+                <div class="row">
+                  <input id="adminMonitorInput" maxlength="240" placeholder="Admin message..." onkeydown="if(event.key==='Enter')sendAdminMonitorMessage()" />
+                  <button type="button" class="blue" onclick="sendAdminMonitorMessage()">Send</button>
+                </div>
+              </div>
+              <div class="adm-pane" id="adm-admins">
+                <h4 style="margin:0 0 6px;">Manage Admins</h4>
+                <div class="form-grid">
+                  <input id="newAdminIdInput" inputmode="numeric" placeholder="Telegram User ID" />
+                  <button type="button" class="blue" onclick="addAdminId()">Add Admin</button>
+                  <button type="button" class="danger" onclick="transferAdminToInput()">Transfer</button>
+                  <button type="button" onclick="resetAdminsToDefault()">Reset Default</button>
+                </div>
+                <div id="adminIdsList"></div>
+              </div>
+            </div>
           </div>
-
-          <h4 style="margin:12px 0 6px;">Payment Methods (Add / Delete)</h4>
-          <div class="form-grid">
-            <input id="payMethodName" placeholder="Method (e.g. Telebirr, CBE, Abyssinia, USDT)" />
-            <input id="payMethodValue" placeholder="Account / Number / Wallet" />
-            <button type="button" class="primary" onclick="addPaymentMethod()">+ Add Method</button>
-          </div>
-          <div id="paymentMethodsList" style="margin-bottom:14px;"></div>
-
-          <h4 id="monitorHeading" style="margin:12px 0 6px;">All Chats Monitor</h4>
-          <div class="form-grid">
-            <select id="adminChatScope" onchange="populateAdminChatRooms()">
-              <option value="global">Global Community Chat</option>
-              <option value="tournament">Tournament Chats</option>
-              <option value="match">Match Chats (1v1)</option>
-            </select>
-            <select id="adminChatRoomSelect" onchange="renderAdminChatMonitor()"></select>
-          </div>
-          <div class="chat-box" id="adminChatMonitorBox" style="height:240px;"></div>
-          <div class="row" style="margin-bottom:14px;">
-            <input id="adminMonitorInput" maxlength="240" placeholder="Admin message..." onkeydown="if(event.key==='Enter')sendAdminMonitorMessage()" />
-            <button type="button" class="blue" onclick="sendAdminMonitorMessage()">Send</button>
-          </div>
-
-          <h4 style="margin:12px 0 6px;">Manage Admins</h4>
-          <div class="form-grid">
-            <input id="newAdminIdInput" inputmode="numeric" placeholder="Telegram User ID" />
-            <button type="button" class="blue" onclick="addAdminId()">Add Admin</button>
-            <button type="button" class="danger" onclick="transferAdminToInput()">Transfer</button>
-            <button type="button" onclick="resetAdminsToDefault()">Reset Default</button>
-          </div>
-          <div id="adminIdsList" style="margin-bottom:14px;"></div>
-
-          <h4 style="margin:16px 0 6px;">Publish Post</h4>
-          <div class="form-grid">
-            <div><label for="postTitle">Title</label><input id="postTitle" /></div>
-            <div><label for="postDeadline">Deadline</label><input id="postDeadline" /></div>
-            <div style="grid-column: 1 / -1;"><label for="postBody">Message</label><textarea id="postBody"></textarea></div>
-          </div>
-          <button type="button" class="primary" onclick="publishCommunityPost()">Post</button>
-
-          <h4 style="margin:16px 0 6px;">Pending Registrations</h4>
-          <div id="pendingRegs"></div>
-          <h4 style="margin:14px 0 6px;">Pending Knockout Results</h4>
-          <div id="pendingScores"></div>
         </div>
       </div></div>
     </section>
@@ -324,6 +441,10 @@
     <button type="button" class="active" data-tab="home" onclick="switchTab('home', this)">
       <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
       <span>Home</span>
+    </button>
+    <button type="button" data-tab="1v1" onclick="switchTab('1v1', this)">
+      <svg viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 7l4-4 4 4-4 4M3 21l6-6"/></svg>
+      <span>1v1</span>
     </button>
     <button type="button" data-tab="invite" onclick="switchTab('invite', this)">
       <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
@@ -336,7 +457,7 @@
     </button>
     <button type="button" data-tab="standings" onclick="switchTab('standings', this)">
       <svg viewBox="0 0 24 24"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
-      <span>Knockout</span>
+      <span>Table</span>
     </button>
     <button type="button" data-tab="chat" onclick="switchTab('chat', this)">
       <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -352,21 +473,44 @@
     </button>
   </nav>
 
-  <!-- WALLET REQUEST MODAL -->
+  <!-- 1V1 CHALLENGE MODAL -->
+  <div class="modal-backdrop" id="oneVOneModal">
+    <div class="modal">
+      <div class="row"><h3 style="margin:0;">Create 1v1 Challenge</h3><button type="button" onclick="closeModal('oneVOneModal')">X</button></div>
+      <div class="form-grid" style="margin-top:10px;">
+        <div><label for="oGame">Game</label><select id="oGame"><option value="DLS">DLS</option><option value="eFootball">eFootball</option><option value="FC">FC</option><option value="PUBG">PUBG</option></select></div>
+        <div><label for="oStake">Stake / Entry (ETB)</label><input id="oStake" type="number" min="10" value="100" oninput="updateOneVOnePreview()" /></div>
+      </div>
+      <div class="post-card" id="oneVOnePreview"></div>
+      <button type="button" class="primary" style="width:100%;" onclick="createOneVOneMatch()">Send 1v1 Challenge</button>
+    </div>
+  </div>
+
+  <!-- GAME RULE MODAL -->
+  <div class="modal-backdrop" id="ruleModal">
+    <div class="modal">
+      <div class="row"><h3 id="ruleModalTitle" style="margin:0;">Add Game Rule</h3><button type="button" onclick="closeModal('ruleModal')">X</button></div>
+      <div class="form-grid" style="margin-top:10px;">
+        <div><label for="rTitle">Rule Title</label><input id="rTitle" placeholder="e.g. DLS Match Rules" /></div>
+        <div><label for="rGame">Game</label><select id="rGame"><option value="ALL">ALL</option><option value="DLS">DLS</option><option value="eFootball">eFootball</option><option value="FC">FC</option><option value="PUBG">PUBG</option></select></div>
+        <div style="grid-column:1/-1;"><label for="rBody">Rules Text</label><textarea id="rBody"></textarea></div>
+        <div style="grid-column:1/-1;"><label for="rImage">Rule Image (Upload)</label><input id="rImage" type="file" accept="image/*" /></div>
+      </div>
+      <button type="button" class="primary" style="width:100%;" onclick="saveGameRule()">Save Rule</button>
+    </div>
+  </div>
+
+  <!-- WITHDRAW MODAL -->
   <div class="modal-backdrop" id="walletModal">
     <div class="modal">
-      <div class="row"><h3 id="walletModalTitle" style="margin:0;">Wallet Request</h3><button type="button" onclick="closeModal('walletModal')">X</button></div>
+      <div class="row"><h3 id="walletModalTitle" style="margin:0;">Withdraw Prize Wallet</h3><button type="button" onclick="closeModal('walletModal')">X</button></div>
+      <div id="walletAvailInfo" class="desc" style="margin:8px 0;color:#86efac;font-weight:700;"></div>
       <div id="walletPayMethods" style="font-size:12.5px;margin:10px 0;"></div>
       <label for="walletAmount">Amount (ETB)</label>
-      <input id="walletAmount" type="number" min="1" placeholder="e.g. 100" style="margin-bottom:8px;" />
-      <label for="walletRef">Transaction ID / Receiving Account (Optional)</label>
-      <input id="walletRef" placeholder="Tx ID (optional) or Telebirr/CBE account" style="margin-bottom:8px;" />
-      <div id="depositReceiptBox">
-        <label for="walletReceiptFile">Payment Screenshot / Receipt (Image)</label>
-        <input id="walletReceiptFile" type="file" accept="image/*" onchange="previewWalletReceipt()" />
-        <img id="walletReceiptPreview" class="receipt-thumb" alt="Receipt preview" />
-      </div>
-      <button type="button" class="primary" style="width:100%;margin-top:10px;" onclick="submitWalletRequest()">Send Request to Admin</button>
+      <input id="walletAmount" type="number" min="1" step="1" placeholder="e.g. 100" style="margin-bottom:8px;" />
+      <label for="walletRef">Receiving Account (Telebirr / CBE)</label>
+      <input id="walletRef" placeholder="Account number" style="margin-bottom:8px;" />
+      <button type="button" class="primary" style="width:100%;margin-top:6px;" onclick="submitWalletRequest()">Send Withdraw Request</button>
     </div>
   </div>
 
@@ -374,7 +518,7 @@
   <div class="modal-backdrop" id="roundModal">
     <div class="modal">
       <div class="row"><h3 style="margin:0;">Edit Knockout Rounds</h3><button type="button" onclick="closeModal('roundModal')">X</button></div>
-      <label for="roundListInput" style="margin-top:10px;">Rounds (comma separated, e.g. Round of 16, Round of 8, Round of 4, Final)</label>
+      <label for="roundListInput" style="margin-top:10px;">Rounds (comma separated)</label>
       <input id="roundListInput" placeholder="Round of 8, Round of 4, Final" style="margin-bottom:10px;" />
       <button type="button" class="primary" style="width:100%;" onclick="saveRoundConfig()">Save Rounds</button>
     </div>
@@ -391,6 +535,10 @@
         <button type="button" onclick="closeModal('roomChatModal')">X</button>
       </div>
       <div class="chat-box" id="roomChatBox" style="height:280px;"></div>
+      <div class="reply-chip" id="roomReplyChip">
+        <span id="roomReplyText"></span>
+        <button type="button" onclick="clearRoomReply()" style="padding:2px 7px;font-size:11px;">×</button>
+      </div>
       <div class="row">
         <input id="roomChatInput" maxlength="220" placeholder="መልዕክት ይጻፉ..." onkeydown="if(event.key==='Enter')sendRoomChat()" />
         <button type="button" class="primary" id="roomChatSendBtn" onclick="sendRoomChat()">Send</button>
@@ -403,7 +551,7 @@
     <div class="modal">
       <div class="row"><h3 id="joinTitle" style="margin:0;">Join Tournament</h3><button type="button" onclick="closeModal('joinModal')">X</button></div>
       <div id="joinPayInfo" style="color:var(--muted);font-size:13px;margin:10px 0;"></div>
-      <input id="joinTxId" placeholder="Note (optional — balance deducted after approval)" style="margin-bottom:10px;" />
+      <input id="joinTxId" placeholder="Payment TX ID / Reference (Telebirr / CBE)" style="margin-bottom:10px;" />
       <button type="button" class="primary" style="width:100%;" onclick="submitJoinRequest()">Confirm & Submit Registration</button>
     </div>
   </div>
@@ -416,12 +564,14 @@
         <div><label for="tTitle">Title</label><input id="tTitle" placeholder="e.g. DLS Tournament" /></div>
         <div><label for="tGame">Game</label><select id="tGame"><option value="DLS">DLS</option><option value="eFootball">eFootball</option><option value="FC">FC</option><option value="PUBG">PUBG</option></select></div>
         <div><label for="tFee">Entry Fee (ETB)</label><input id="tFee" type="number" value="50" /></div>
-        <div><label for="tPrize">Prize</label><input id="tPrize" placeholder="e.g. 600 ETB" /></div>
+        <div><label for="tPrize">Total Prize</label><input id="tPrize" placeholder="e.g. 600 ETB" /></div>
+        <div><label for="tPrize1">1st Place Prize (Optional)</label><input id="tPrize1" placeholder="e.g. 400 ETB" /></div>
+        <div><label for="tPrize2">2nd Place Prize (Optional)</label><input id="tPrize2" placeholder="e.g. 200 ETB" /></div>
         <div><label for="tMax">Max Players</label><input id="tMax" type="number" value="16" /></div>
         <div><label for="tStart">Start Date & Time</label><input id="tStart" type="datetime-local" /></div>
         <div style="grid-column: 1 / -1;"><label for="tRounds">Knockout Rounds (comma separated)</label><input id="tRounds" value="Round of 8, Round of 4, Final" /></div>
         <div style="grid-column: 1 / -1;"><label for="tDesc">Description</label><textarea id="tDesc"></textarea></div>
-        <div style="grid-column: 1 / -1;"><label for="tBanner">Banner Photo</label><input id="tBanner" type="file" accept="image/*" /></div>
+        <div style="grid-column: 1 / -1;"><label for="tBanner">Tournament Banner Photo (Upload)</label><input id="tBanner" type="file" accept="image/*" /></div>
       </div>
       <button type="button" class="primary" style="width:100%;" onclick="saveTournament()">Save Tournament</button>
     </div>
@@ -439,34 +589,38 @@
     </div>
   </div>
 
-  <!-- KNOCKOUT MATCH MODAL -->
+  <!-- KNOCKOUT MATCH & SCORE MODAL -->
   <div class="modal-backdrop" id="scoreModal">
     <div class="modal">
-      <div class="row"><h3 id="scoreModalTitle" style="margin:0;">Knockout Match Result</h3><button type="button" onclick="closeModal('scoreModal')">X</button></div>
+      <div class="row"><h3 id="scoreModalTitle" style="margin:0;">Knockout Match & Score</h3><button type="button" onclick="closeModal('scoreModal')">X</button></div>
       <div class="form-grid" style="margin-top:10px;">
         <div><label for="scRound">Round</label><input id="scRound" placeholder="e.g. Round of 8, Final" /></div>
         <div><label for="scHome">Team / Player A</label><input id="scHome" placeholder="Team A" /></div>
+        <div><label for="scHomeScore">Score A</label><input id="scHomeScore" type="number" min="0" placeholder="e.g. 3" /></div>
         <div><label for="scAway">Team / Player B</label><input id="scAway" placeholder="Team B" /></div>
+        <div><label for="scAwayScore">Score B</label><input id="scAwayScore" type="number" min="0" placeholder="e.g. 1" /></div>
         <div><label for="scWinner">Winner (አልፏል)</label><select id="scWinner"></select></div>
       </div>
       <button type="button" class="blue" id="scoreModalBtn" style="width:100%;" onclick="submitScore()">Save Knockout Result</button>
     </div>
   </div>
 
+  <input id="playerPhotoInput" type="file" accept="image/*" style="display:none;" onchange="onPlayerPhotoPicked(event)" />
   <div class="toast" id="toast"></div>
 
   <script>
     const DEFAULT_ADMIN_IDS = [5445649874];
-    const ADMIN_PIN = "098800";
     const BOT_USERNAME = "Game_Tournament_zonebot";
     const FIREBASE_DB_URL = "https://game-tournament-zone-default-rtdb.firebaseio.com";
 
     const STORAGE_KEY = "gtz_state_tg_ko_v1";
     const LANG_KEY = "gtz_lang_v1";
     const memoryStore = {};
-    let isAdmin = false, activeJoinTourneyId = null, editingTourneyId = null, directScoreMode = false;
+    let activeJoinTourneyId = null, editingTourneyId = null, editingKoId = null, editingRuleId = null;
     let activeChatRoom = null, bannerDismissedId = null, lastSyncSignature = "", isSyncing = false;
-    let walletRequestType = "deposit", walletReceiptData = "";
+    let photoTargetTid = null, photoTargetUid = null;
+    let replyTargetGlobal = null, replyTargetRoom = null, replyTargetAdmin = null;
+    const lockSet = new Set();
 
     const tgWebApp = window.Telegram?.WebApp;
     tgWebApp?.ready();
@@ -486,22 +640,20 @@
     let currentLang = readStorage(LANG_KEY) === "en" ? "en" : "am";
     const I18N = {
       am: {
-        home: "መነሻ", invite: "ጋብዝ", posts: "ፖስቶች", table: "ጥሎ ማለፍ", chat: "ቻት", tg: "ቴሌግራም", admin: "አድሚን",
+        home: "መነሻ", onevone: "1v1", invite: "ጋብዝ", posts: "ፖስቶች/ህግ", table: "Table", chat: "ቻት", tg: "ቴሌግራም", admin: "አድሚን",
         notify: "ማሳወቂያ", theme: "ገጽታ", addTourney: "+ ውድድር ጨምር", addBanner: "+ ማስታወቂያ ጨምር",
-        submitScore: "ውጤት ላክ", join: "ተቀላቀል", tournamentChat: "የውድድር ቻት", matchChat: "የጨዋታ ቻት", send: "ላክ",
+        join: "ተቀላቀል", tableBtn: "Table", tournamentChat: "የውድድር ቻት", matchChat: "የጨዋታ ቻት", send: "ላክ",
         postsHeading: "ማስታወቂያዎች እና ቀነ-ገደብ", markRead: "ተነቧል",
         fixturesHeading: "ድልድል እና የጨዋታ ቻት", adminHeading: "አድሚን እና ሁሉም ቻቶች",
-        monitorHeading: "ሁሉም ቻቶች (Admin Monitor)", pinPlaceholder: "የ6-አሃዝ Admin PIN ያስገቡ",
-        chatPlaceholder: "መልዕክት ይጻፉ...", wrongPin: "PIN የተሳሳተ ነው።", saved: "ተቀምጧል።"
+        monitorHeading: "ሁሉም ቻቶች (Admin Monitor)", chatPlaceholder: "መልዕክት ይጻፉ...", saved: "ተቀምጧል።"
       },
       en: {
-        home: "Home", invite: "Invite", posts: "Posts", table: "Knockout", chat: "Chat", tg: "TG", admin: "Admin",
+        home: "Home", onevone: "1v1", invite: "Invite", posts: "Posts/Rules", table: "Table", chat: "Chat", tg: "TG", admin: "Admin",
         notify: "Notify", theme: "Theme", addTourney: "+ Add Tournament", addBanner: "+ Add Home Notice",
-        submitScore: "Submit Score", join: "Join", tournamentChat: "Tournament chat", matchChat: "Match chat", send: "Send",
+        join: "Join", tableBtn: "Table", tournamentChat: "Tournament chat", matchChat: "Match chat", send: "Send",
         postsHeading: "Community Posts & Deadlines", markRead: "Mark Read",
         fixturesHeading: "Fixtures & Match Chat", adminHeading: "Admin Mode & All Chats Monitor",
-        monitorHeading: "All Chats Monitor", pinPlaceholder: "Enter 6-digit Admin PIN",
-        chatPlaceholder: "Write a message...", wrongPin: "Incorrect PIN.", saved: "Saved."
+        monitorHeading: "All Chats Monitor", chatPlaceholder: "Write a message...", saved: "Saved."
       }
     };
     function tr(key) { return (I18N[currentLang] && I18N[currentLang][key]) || I18N.am[key] || key; }
@@ -510,7 +662,7 @@
       document.documentElement.lang = currentLang;
       const langBtn = document.getElementById("btnLang");
       if (langBtn) langBtn.textContent = currentLang === "am" ? "EN" : "AM";
-      const navMap = { home: "home", invite: "invite", posts: "posts", standings: "table", chat: "chat", telegram: "tg", admin: "admin" };
+      const navMap = { home: "home", "1v1": "onevone", invite: "invite", posts: "posts", standings: "table", chat: "chat", telegram: "tg", admin: "admin" };
       document.querySelectorAll(".bottom-nav button[data-tab]").forEach(btn => {
         const span = btn.querySelector("span:not(.nav-dot)");
         const k = navMap[btn.dataset.tab];
@@ -521,7 +673,6 @@
       setText("btnAddBanner", "addBanner"); setText("btnSendChat", "send");
       setText("postsHeading", "postsHeading"); setText("btnMarkRead", "markRead");
       setText("fixturesHeading", "fixturesHeading"); setText("adminHeading", "adminHeading"); setText("monitorHeading", "monitorHeading");
-      const pinInput = document.getElementById("adminPinInput"); if (pinInput) pinInput.placeholder = tr("pinPlaceholder");
       const chatInput = document.getElementById("chatInput"); if (chatInput) chatInput.placeholder = tr("chatPlaceholder");
     }
 
@@ -529,9 +680,7 @@
 
     function getTelegramAccount() {
       const u = tgWebApp?.initDataUnsafe?.user;
-      if (!u || !u.id) {
-        return { linked: false, id: null, username: "", fullName: "", displayName: "Telegram Required" };
-      }
+      if (!u || !u.id) return { linked: false, id: null, username: "", fullName: "", displayName: "Telegram Required" };
       const id = Number(u.id);
       const username = u.username ? `@${u.username}` : "";
       const fullName = [u.first_name, u.last_name].filter(Boolean).join(" ").trim();
@@ -541,14 +690,12 @@
     const tgAccount = getTelegramAccount();
 
     function requireTelegramAccount(actionLabel = "continue") {
-      if (!tgAccount.linked || !tgAccount.id) {
-        showToast(`Please open from Telegram account to ${actionLabel}.`);
-        return false;
-      }
+      if (!tgAccount.linked || !tgAccount.id) { showToast(`Please open from Telegram account to ${actionLabel}.`); return false; }
       return true;
     }
 
     const defaultState = {
+      updatedAt: 0,
       paymentMethods: [
         { id: "pm-1", name: "Telebirr", value: "09XXXXXXXX" },
         { id: "pm-2", name: "CBE", value: "1000XXXXXXXXX" }
@@ -556,33 +703,42 @@
       rewardText: "50 ETB bonus for every 5 invited friends (Admin editable).",
       referrals: {},
       wallets: {},
+      payoutLocks: {},
       pendingWalletRequests: [],
       tgGroupLinks: [{ id: "tg-1", label: "Game Tournament Zone TG", url: "https://t.me/Game_TournamentZone" }],
       homeBanners: [{ id: "b-1", title: "Welcome", text: "Create tournaments from Admin or join open matches." }],
+      gameRules: [
+        { id: "r-1", title: "Fair Play & Match Proof", game: "ALL", body: "Take a screenshot of the final score before leaving the match. 1v1 matches carry a 10% platform fee.", image: "" }
+      ],
+      oneVOneMatches: [],
       adminIds: [...DEFAULT_ADMIN_IDS],
       analytics: { totalVisits: 0, dailyVisits: {}, usersRegistry: {}, lastSeenAt: "" },
       lastSeenPostCount: 0,
-      posts: [{ id: "p-1", title: "Welcome to Game Tournament Zone", deadline: "", body: "Knockout tournaments, wallet & match chat live.", time: new Date().toLocaleString() }],
+      posts: [{ id: "p-1", title: "Welcome to Game Tournament Zone", deadline: "", body: "Knockout tournaments, 1v1 matches, prize wallet & match chat live.", time: new Date().toLocaleString() }],
       tournaments: [
-        { id: "t-dls-1", title: "DLS Knockout Cup", game: "DLS", format: "knockout", rounds: ["Round of 8", "Round of 4", "Final"], fee: 50, prize: "600 ETB", description: "", maxPlayers: 8, startAt: Date.now() + 86400000, banner: "", approvedPlayers: [] },
-        { id: "t-ef", title: "eFootball Knockout", game: "eFootball", format: "knockout", rounds: ["Round of 16", "Round of 8", "Round of 4", "Final"], fee: 50, prize: "600 ETB", description: "", maxPlayers: 16, startAt: Date.now() + 172800000, banner: "", approvedPlayers: [] }
+        { id: "t-dls-1", title: "DLS Knockout Cup", game: "DLS", format: "knockout", rounds: ["Round of 8", "Round of 4", "Final"], fee: 50, prize: "600 ETB", prize1: "400 ETB", prize2: "200 ETB", description: "", maxPlayers: 8, startAt: Date.now() + 86400000, banner: "", approvedPlayers: [], eliminatedIds: [] },
+        { id: "t-ef", title: "eFootball Knockout", game: "eFootball", format: "knockout", rounds: ["Round of 16", "Round of 8", "Round of 4", "Final"], fee: 50, prize: "600 ETB", prize1: "400 ETB", prize2: "200 ETB", description: "", maxPlayers: 16, startAt: Date.now() + 172800000, banner: "", approvedPlayers: [], eliminatedIds: [] }
       ],
       tournamentChats: {}, matchChats: {}, pendingRegistrations: [], pendingScores: [],
       knockouts: {},
-      chat: [{ user: "Admin", uid: 5445649874, text: "Game Tournament Zone", time: new Date().toLocaleTimeString() }]
+      chat: [{ id: "msg-init", user: "Admin", uid: 5445649874, text: "Game Tournament Zone", time: new Date().toLocaleTimeString() }]
     };
 
     function normalizeState(parsed) {
       const p = parsed && typeof parsed === "object" ? parsed : {};
       const adminIds = Array.isArray(p.adminIds) && p.adminIds.length ? p.adminIds.map(Number).filter(n => !Number.isNaN(n)) : [...DEFAULT_ADMIN_IDS];
       return Object.assign({}, defaultState, p, {
+        updatedAt: Number(p.updatedAt || 0),
         paymentMethods: Array.isArray(p.paymentMethods) && p.paymentMethods.length ? p.paymentMethods : defaultState.paymentMethods,
         rewardText: typeof p.rewardText === "string" ? p.rewardText : defaultState.rewardText,
         referrals: p.referrals && typeof p.referrals === "object" ? p.referrals : {},
         wallets: p.wallets && typeof p.wallets === "object" ? p.wallets : {},
-        pendingWalletRequests: Array.isArray(p.pendingWalletRequests) ? p.pendingWalletRequests : [],
+        payoutLocks: p.payoutLocks && typeof p.payoutLocks === "object" ? p.payoutLocks : {},
+        pendingWalletRequests: Array.isArray(p.pendingWalletRequests) ? p.pendingWalletRequests.filter(r => r.type === "withdraw") : [],
         tgGroupLinks: Array.isArray(p.tgGroupLinks) ? p.tgGroupLinks : defaultState.tgGroupLinks,
         homeBanners: Array.isArray(p.homeBanners) ? p.homeBanners : defaultState.homeBanners,
+        gameRules: Array.isArray(p.gameRules) ? p.gameRules : defaultState.gameRules,
+        oneVOneMatches: Array.isArray(p.oneVOneMatches) ? p.oneVOneMatches : [],
         adminIds,
         analytics: Object.assign({}, defaultState.analytics, p.analytics || {}, {
           dailyVisits: Object.assign({}, (p.analytics && p.analytics.dailyVisits) || {}),
@@ -607,12 +763,15 @@
 
     function getSharedPayload() {
       return {
+        updatedAt: state.updatedAt || Date.now(),
         paymentMethods: state.paymentMethods, rewardText: state.rewardText, referrals: state.referrals,
-        wallets: state.wallets, pendingWalletRequests: state.pendingWalletRequests, tgGroupLinks: state.tgGroupLinks,
-        homeBanners: state.homeBanners, adminIds: state.adminIds, analytics: state.analytics, posts: state.posts,
+        wallets: state.wallets, payoutLocks: state.payoutLocks,
+        pendingWalletRequests: state.pendingWalletRequests, tgGroupLinks: state.tgGroupLinks,
+        homeBanners: state.homeBanners, gameRules: state.gameRules, oneVOneMatches: state.oneVOneMatches,
+        adminIds: state.adminIds, analytics: state.analytics, posts: state.posts,
         tournaments: state.tournaments, tournamentChats: state.tournamentChats, matchChats: state.matchChats,
         pendingRegistrations: state.pendingRegistrations, pendingScores: state.pendingScores,
-        knockouts: state.knockouts, chat: state.chat, updatedAt: Date.now()
+        knockouts: state.knockouts, chat: state.chat
       };
     }
 
@@ -636,6 +795,7 @@
         if (!res.ok) { setSyncLabel("Sync Error"); return; }
         const remote = await res.json();
         if (!remote || typeof remote !== "object") { setSyncLabel("Live Ready"); return; }
+        if (Number(remote.updatedAt || 0) < Number(state.updatedAt || 0)) return;
         const sig = JSON.stringify(Object.assign({}, remote, { updatedAt: 0 }));
         if (sig === lastSyncSignature) { setSyncLabel("Live Sync"); return; }
         lastSyncSignature = sig;
@@ -649,83 +809,237 @@
     }
 
     function saveState() {
+      state.updatedAt = Date.now();
       try { writeStorage(STORAGE_KEY, JSON.stringify(state)); } catch (_) { showToast("Storage full"); }
       pushCloudState();
     }
+
     function escapeHtml(str) { return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
     function toggleTheme() { document.body.classList.toggle("light"); }
-    function closeModal(id) { document.getElementById(id).classList.remove("open"); if (id === "roomChatModal") activeChatRoom = null; }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); if (id === "roomChatModal") { activeChatRoom = null; clearRoomReply(); } }
+
+    function toggleAdmSidebar() {
+      if (!hasAdminAccess()) return;
+      document.getElementById("admSide").classList.toggle("closed");
+      document.getElementById("admWrap").classList.toggle("open");
+    }
+    function showAdmPane(id, btn) {
+      if (!hasAdminAccess()) return;
+      document.querySelectorAll(".adm-pane").forEach(p => p.classList.remove("active"));
+      document.getElementById(id)?.classList.add("active");
+      document.querySelectorAll(".adm-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+    }
 
     function isTelegramAdmin() { return tgAccount.linked && tgAccount.id !== null && (state.adminIds || DEFAULT_ADMIN_IDS).includes(Number(tgAccount.id)); }
-    function hasAdminAccess() { return isTelegramAdmin() || isAdmin; }
+    function hasAdminAccess() { return isTelegramAdmin(); }
 
     function applyAdminVisibility() {
       const show = hasAdminAccess();
       document.querySelectorAll("[data-admin-only]").forEach(el => {
-        el.style.display = el.tagName === "SECTION" ? ((el.classList.contains("active") && show) ? "block" : "none") : (show ? "" : "none");
+        if (el.tagName === "SECTION") el.style.display = (el.classList.contains("active") && show) ? "block" : "none";
+        else el.style.display = show ? "" : "none";
       });
+      const adminControls = document.getElementById("adminControls");
+      if (adminControls) adminControls.style.display = show ? "block" : "none";
     }
 
-    function unlockAdminByPinPrompt() {
-      const pin = prompt(tr("pinPlaceholder"));
-      if (pin === null) return;
-      if (pin.trim() !== ADMIN_PIN) { alert(tr("wrongPin")); return; }
-      isAdmin = true; applyAdminVisibility();
-      switchTab("admin", document.querySelector('.bottom-nav button[data-tab="admin"]'));
-      document.getElementById("adminControls").style.display = "block";
-      renderHome(); renderAdmin();
-    }
-
+    /* PRIZE WALLET (CHAMPION / WINNINGS ONLY — NEVER DEDUCTED ON REGISTRATION) */
     function getBalance(uid = tgAccount.id) { return uid ? Number(state.wallets?.[String(uid)] || 0) : 0; }
-    function copyPayValue(val) { navigator.clipboard?.writeText(val).catch(() => {}); showToast("Copied: " + val); }
-    function previewWalletReceipt() {
-      const file = document.getElementById("walletReceiptFile")?.files?.[0];
-      const img = document.getElementById("walletReceiptPreview");
-      walletReceiptData = "";
-      if (!file || !img) { if (img) img.style.display = "none"; return; }
-      const reader = new FileReader();
-      reader.onload = () => { walletReceiptData = String(reader.result || ""); img.src = walletReceiptData; img.style.display = "block"; };
-      reader.readAsDataURL(file);
+    function getLockedWithdraw(uid = tgAccount.id) {
+      if (!uid) return 0;
+      return (state.pendingWalletRequests || [])
+        .filter(r => Number(r.uid) === Number(uid) && r.type === "withdraw" && r.status === "pending")
+        .reduce((s, r) => s + Number(r.amount || 0), 0);
     }
-    function openWalletModal(type) {
-      if (!requireTelegramAccount(type)) return;
-      walletRequestType = type; walletReceiptData = "";
-      document.getElementById("walletModalTitle").textContent = type === "deposit" ? "Deposit Request" : "Withdraw Request";
+    function getAvailableBalance(uid = tgAccount.id) { return Math.max(0, getBalance(uid) - getLockedWithdraw(uid)); }
+
+    function awardPrizeWallet() {
+      if (!hasAdminAccess()) return;
+      const uid = Number(document.getElementById("bonusUidInput").value.trim());
+      const amt = Math.floor(Number(document.getElementById("bonusAmtInput").value));
+      if (!uid || !amt || amt <= 0) return showToast("Enter valid TG ID and amount");
+      state.wallets[String(uid)] = getBalance(uid) + amt;
+      document.getElementById("bonusUidInput").value = "";
+      document.getElementById("bonusAmtInput").value = "";
+      saveState(); renderBalanceUI(); renderAdmin(); showToast(`+${amt} ETB credited to #${uid}`);
+    }
+
+    function quickCreditChampion(uid, amt, name) {
+      if (!hasAdminAccess() || !uid || !amt) return;
+      state.wallets[String(uid)] = getBalance(uid) + Number(amt);
+      saveState(); renderBalanceUI(); renderStandings();
+      if (hasAdminAccess()) renderAdmin();
+      showToast(`🏆 ${name} (+${amt} ETB Prize Wallet)`);
+    }
+
+    function copyPayValue(val) { navigator.clipboard?.writeText(val).catch(() => {}); showToast("Copied: " + val); }
+    function openWalletModal() {
+      if (!requireTelegramAccount("withdraw")) return;
+      document.getElementById("walletModalTitle").textContent = "Withdraw Prize Wallet";
+      const held = getLockedWithdraw();
+      document.getElementById("walletAvailInfo").textContent = `Available Prize: ${getAvailableBalance()} ETB` + (held > 0 ? ` (Pending Hold: ${held} ETB)` : "");
       document.getElementById("walletPayMethods").innerHTML = (state.paymentMethods || []).map(pm => `<div class="pay-row"><div><b>${escapeHtml(pm.name)}:</b> <span>${escapeHtml(pm.value)}</span></div><button type="button" onclick="copyPayValue('${escapeHtml(pm.value).replace(/'/g, "&#39;")}')">Copy</button></div>`).join("");
       document.getElementById("walletAmount").value = ""; document.getElementById("walletRef").value = "";
-      const fileInput = document.getElementById("walletReceiptFile"); if (fileInput) fileInput.value = "";
-      const preview = document.getElementById("walletReceiptPreview"); if (preview) { preview.src = ""; preview.style.display = "none"; }
-      document.getElementById("depositReceiptBox").style.display = type === "deposit" ? "block" : "none";
       document.getElementById("walletModal").classList.add("open");
     }
     function submitWalletRequest() {
-      if (!requireTelegramAccount("submit wallet request")) return;
-      const amt = Number(document.getElementById("walletAmount").value);
+      if (!requireTelegramAccount("submit withdraw request")) return;
+      const amt = Math.floor(Number(document.getElementById("walletAmount").value));
       const ref = document.getElementById("walletRef").value.trim();
       if (!amt || amt <= 0) return showToast("Enter valid amount");
-      if (walletRequestType === "withdraw" && getBalance() < amt) return showToast("Insufficient balance");
-      state.pendingWalletRequests.push({
+      if (getAvailableBalance() < amt) return showToast(`Insufficient prize balance (${getAvailableBalance()} ETB)`);
+      state.pendingWalletRequests.unshift({
         id: "wr-" + Date.now(), uid: tgAccount.id, player: tgAccount.displayName,
-        type: walletRequestType, amount: amt, ref, receipt: walletRequestType === "deposit" ? walletReceiptData : "",
-        status: "pending", time: new Date().toLocaleString()
+        type: "withdraw", amount: amt, ref, status: "pending", time: new Date().toLocaleString()
       });
-      saveState(); closeModal("walletModal"); renderBalanceUI(); showToast("Request sent to Admin");
+      saveState(); closeModal("walletModal"); renderBalanceUI(); showToast("Withdraw held (Pending)");
     }
     function approveWalletRequest(id) {
-      if (!hasAdminAccess()) return;
-      const idx = state.pendingWalletRequests.findIndex(r => r.id === id); if (idx === -1) return;
-      const r = state.pendingWalletRequests[idx];
-      const cur = getBalance(r.uid);
-      state.wallets[String(r.uid)] = r.type === "deposit" ? cur + Number(r.amount) : Math.max(0, cur - Number(r.amount));
-      state.pendingWalletRequests.splice(idx, 1);
-      saveState(); renderBalanceUI(); renderAdmin(); showToast("Approved");
+      if (!hasAdminAccess() || lockSet.has(id)) return;
+      lockSet.add(id);
+      try {
+        const idx = state.pendingWalletRequests.findIndex(r => r.id === id); if (idx === -1) return;
+        const r = state.pendingWalletRequests[idx];
+        const lockKey = "wr_" + id;
+        state.payoutLocks = state.payoutLocks || {};
+        if (state.payoutLocks[lockKey]) return showToast("Already processed");
+        const cur = getBalance(r.uid);
+        if (cur < Number(r.amount)) return showToast("Insufficient prize balance");
+        state.payoutLocks[lockKey] = { amount: Number(r.amount), at: Date.now() };
+        state.wallets[String(r.uid)] = Math.max(0, cur - Number(r.amount));
+        state.pendingWalletRequests.splice(idx, 1);
+        saveState(); renderBalanceUI(); renderAdmin(); showToast("Paid");
+      } finally { lockSet.delete(id); }
     }
-    function rejectWalletRequest(id) {
+    function refundWalletRequest(id) {
       if (!hasAdminAccess()) return;
       state.pendingWalletRequests = state.pendingWalletRequests.filter(r => r.id !== id);
-      saveState(); renderAdmin();
+      saveState(); renderBalanceUI(); renderAdmin(); showToast("Refunded / Released");
     }
-    function renderBalanceUI() { const el = document.getElementById("homeBalance"); if (el) el.textContent = `${getBalance()} ETB`; }
+    function renderBalanceUI() {
+      const el = document.getElementById("homeBalance");
+      const meta = document.getElementById("homeBalanceMeta");
+      const held = getLockedWithdraw();
+      if (el) el.textContent = `${getAvailableBalance()} ETB`;
+      if (meta) meta.textContent = held > 0 ? `Hold: ${held} ETB` : `Prize: ${getBalance()} ETB`;
+    }
+
+    /* 1V1 MATCH FLOW */
+    function updateOneVOnePreview() {
+      const stake = Math.max(0, Number(document.getElementById("oStake").value) || 0);
+      const totalPot = stake * 2;
+      const fee = Math.round(totalPot * 0.10);
+      const payout = Math.max(0, totalPot - fee);
+      document.getElementById("oneVOnePreview").innerHTML = `<div><b>Total Pot:</b> ${totalPot} ETB • <b>10% Fee:</b> ${fee} ETB • <b style="color:#86efac;">Winner Payout: ${payout} ETB</b></div>`;
+    }
+    function openOneVOneModal() {
+      if (!requireTelegramAccount("create 1v1 challenge")) return;
+      document.getElementById("oStake").value = 100;
+      updateOneVOnePreview();
+      document.getElementById("oneVOneModal").classList.add("open");
+    }
+    function createOneVOneMatch() {
+      if (!requireTelegramAccount("create 1v1 challenge")) return;
+      const game = document.getElementById("oGame").value;
+      const stake = Math.max(10, Number(document.getElementById("oStake").value) || 0);
+      const totalPot = stake * 2;
+      const fee = Math.round(totalPot * 0.10);
+      const payout = Math.max(0, totalPot - fee);
+      state.oneVOneMatches.unshift({
+        id: "1v1-" + Date.now(), game, stake, fee, payout,
+        challengerId: tgAccount.id, challengerName: tgAccount.displayName,
+        opponentId: null, opponentName: "",
+        status: "open", winner: "", time: new Date().toLocaleTimeString()
+      });
+      saveState(); closeModal("oneVOneModal"); renderOneVOne(); if (hasAdminAccess()) renderAdmin(); showToast("1v1 challenge created");
+    }
+    function acceptOneVOneMatch(id) {
+      if (!requireTelegramAccount("accept 1v1")) return;
+      const m = state.oneVOneMatches.find(x => x.id === id); if (!m || m.status !== "open") return;
+      if (Number(m.challengerId) === Number(tgAccount.id)) return showToast("Cannot accept your own challenge");
+      m.opponentId = tgAccount.id; m.opponentName = tgAccount.displayName; m.status = "pending_admin";
+      saveState(); renderOneVOne(); if (hasAdminAccess()) renderAdmin(); showToast("Sent to Admin for approval");
+    }
+    function approveOneVOneMatch(id) {
+      if (!hasAdminAccess()) return;
+      const m = state.oneVOneMatches.find(x => x.id === id); if (!m) return;
+      m.status = "approved";
+      saveState(); renderOneVOne(); renderAdmin(); showToast("1v1 approved");
+    }
+    function rejectOneVOneMatch(id) {
+      if (!hasAdminAccess()) return;
+      const m = state.oneVOneMatches.find(x => x.id === id); if (!m) return;
+      m.opponentId = null; m.opponentName = ""; m.status = "open";
+      saveState(); renderOneVOne(); renderAdmin(); showToast("1v1 opponent declined");
+    }
+    function setOneVOneWinner(id, winnerName, winnerId) {
+      if (!hasAdminAccess()) return;
+      const m = state.oneVOneMatches.find(x => x.id === id); if (!m || m.status === "finished") return;
+      m.winner = winnerName; m.status = "finished";
+      if (winnerId) {
+        const key = String(winnerId);
+        state.wallets[key] = Number(state.wallets[key] || 0) + Number(m.payout || 0);
+      }
+      saveState(); renderBalanceUI(); renderOneVOne(); renderAdmin(); showToast(`Winner: ${winnerName} (+${m.payout} ETB to Wallet)`);
+    }
+    function deleteOneVOneMatch(id) {
+      if (!hasAdminAccess()) return;
+      state.oneVOneMatches = state.oneVOneMatches.filter(x => x.id !== id);
+      saveState(); renderOneVOne(); renderAdmin();
+    }
+    function renderOneVOne() {
+      const list = state.oneVOneMatches || [];
+      const html = !list.length ? `<div class="desc">No active 1v1 challenges yet.</div>` : list.map(m => {
+        const badge = m.status === "open" ? `<span class="badge pend">Open</span>` : m.status === "pending_admin" ? `<span class="badge pend">Pending Admin</span>` : m.status === "approved" ? `<span class="badge ok">Approved</span>` : `<span class="badge ok">Finished</span>`;
+        const canAccept = m.status === "open" && tgAccount.linked && Number(m.challengerId) !== Number(tgAccount.id);
+        const canChat = hasAdminAccess() || (tgAccount.linked && (Number(tgAccount.id) === Number(m.challengerId) || (m.opponentId && Number(tgAccount.id) === Number(m.opponentId))));
+        const p1 = { id: m.challengerId, name: m.challengerName };
+        const p2 = { id: m.opponentId || 0, name: m.opponentName || "Opponent" };
+        const roomKey = `${m.id}__${[Number(p1.id), Number(p2.id)].sort((a, b) => a - b).join("_vs_")}`;
+        const msgCount = (state.matchChats[roomKey] || []).length;
+        return `<div class="ko-item"><div class="row"><strong>${escapeHtml(m.game)} • ${escapeHtml(m.challengerName)} vs ${escapeHtml(m.opponentName || "Waiting...")}</strong>${badge}</div><div class="desc" style="color:var(--text);">Stake: <b>${m.stake} ETB</b> • 10% Fee: <b>${m.fee} ETB</b> • Payout: <b style="color:#86efac;">${m.payout} ETB</b></div>${m.winner ? `<div class="ko-status ko-win">Winner: ${escapeHtml(m.winner)}</div>` : ""}<div class="row" style="margin-top:8px;">${canAccept ? `<button type="button" class="primary" onclick="acceptOneVOneMatch('${m.id}')">Accept 1v1</button>` : ""}${canChat ? `<button type="button" class="blue" onclick='openMatchChat("${m.id}", ${JSON.stringify(p1)}, ${JSON.stringify(p2)})'>Match Chat (${msgCount})</button>` : ""}${hasAdminAccess() && m.status === "pending_admin" ? `<button type="button" class="primary" onclick="approveOneVOneMatch('${m.id}')">Approve</button><button type="button" class="warn" onclick="rejectOneVOneMatch('${m.id}')">Decline</button>` : ""}${hasAdminAccess() && m.opponentName && m.status !== "finished" ? `<button type="button" class="primary" onclick="setOneVOneWinner('${m.id}','${escapeHtml(m.challengerName).replace(/'/g, "&#39;")}',${Number(m.challengerId)})">${escapeHtml(m.challengerName)} Win</button><button type="button" class="blue" onclick="setOneVOneWinner('${m.id}','${escapeHtml(m.opponentName).replace(/'/g, "&#39;")}',${Number(m.opponentId)})">${escapeHtml(m.opponentName)} Win</button>` : ""}${hasAdminAccess() ? `<button type="button" class="danger" onclick="deleteOneVOneMatch('${m.id}')">Delete</button>` : ""}</div></div>`;
+      }).join("");
+      const box1 = document.getElementById("oneVOneList"); if (box1) box1.innerHTML = html;
+      const box2 = document.getElementById("oneVOneTabList"); if (box2) box2.innerHTML = html;
+    }
+
+    /* GAME RULES */
+    function openRuleModal(id = null) {
+      if (!hasAdminAccess()) return;
+      editingRuleId = id;
+      const r = state.gameRules.find(x => x.id === id);
+      document.getElementById("ruleModalTitle").textContent = r ? "Edit Game Rule" : "Add Game Rule";
+      document.getElementById("rTitle").value = r ? r.title : "";
+      document.getElementById("rGame").value = r ? r.game : "ALL";
+      document.getElementById("rBody").value = r ? r.body : "";
+      document.getElementById("rImage").value = "";
+      document.getElementById("ruleModal").classList.add("open");
+    }
+    function saveGameRule() {
+      if (!hasAdminAccess()) return;
+      const title = document.getElementById("rTitle").value.trim() || "Game Rule";
+      const game = document.getElementById("rGame").value;
+      const body = document.getElementById("rBody").value.trim();
+      const file = document.getElementById("rImage").files[0];
+      if (!body) return showToast("Enter rules text");
+      const commit = (imgData) => {
+        if (editingRuleId) {
+          const r = state.gameRules.find(x => x.id === editingRuleId);
+          if (r) { Object.assign(r, { title, game, body }); if (imgData) r.image = imgData; }
+        } else {
+          state.gameRules.unshift({ id: "r-" + Date.now(), title, game, body, image: imgData || "" });
+        }
+        editingRuleId = null; saveState(); closeModal("ruleModal"); renderGameRules(); showToast(tr("saved"));
+      };
+      if (file) { const reader = new FileReader(); reader.onload = () => commit(String(reader.result || "")); reader.readAsDataURL(file); } else commit(null);
+    }
+    function deleteGameRule(id) { if (!hasAdminAccess()) return; state.gameRules = state.gameRules.filter(x => x.id !== id); saveState(); renderGameRules(); }
+    function renderGameRules() {
+      const box = document.getElementById("gameRulesList"); if (!box) return;
+      const list = state.gameRules || [];
+      box.innerHTML = list.length ? list.map(r => `<div class="post-card"><div class="row"><strong>${escapeHtml(r.title)} <span class="badge">${escapeHtml(r.game)}</span></strong>${hasAdminAccess() ? `<div class="row"><button type="button" onclick="openRuleModal('${r.id}')">Edit</button><button type="button" class="danger" onclick="deleteGameRule('${r.id}')">Delete</button></div>` : ""}</div><p class="desc" style="color:var(--text);margin-top:6px;">${escapeHtml(r.body)}</p>${r.image ? `<img class="rule-img" src="${r.image}" alt="${escapeHtml(r.title)}" />` : ""}</div>`).join("") : `<div class="desc">No rules added yet.</div>`;
+    }
 
     function recordVisit() {
       const day = todayKey();
@@ -735,9 +1049,7 @@
       if (tgAccount.linked && tgAccount.id) {
         const key = String(tgAccount.id);
         const prev = state.analytics.usersRegistry[key] || { id: tgAccount.id, name: tgAccount.displayName, firstSeen: day };
-        state.analytics.usersRegistry[key] = Object.assign({}, prev, {
-          id: tgAccount.id, name: tgAccount.displayName, lastActiveDay: day, lastSeenAt: new Date().toLocaleString()
-        });
+        state.analytics.usersRegistry[key] = Object.assign({}, prev, { id: tgAccount.id, name: tgAccount.displayName, lastActiveDay: day, lastSeenAt: new Date().toLocaleString() });
       }
       const startParam = tgWebApp?.initDataUnsafe?.start_param || "";
       if (tgAccount.linked && tgAccount.id && startParam.startsWith("ref_")) {
@@ -775,6 +1087,7 @@
     function deletePaymentMethod(id) { if (!hasAdminAccess()) return; state.paymentMethods = state.paymentMethods.filter(x => x.id !== id); saveState(); renderPaymentMethods(); }
 
     function refreshAdminStats() {
+      if (!hasAdminAccess()) return;
       const day = todayKey();
       const users = Object.values(state.analytics.usersRegistry || {});
       const todayUsers = users.filter(u => u.lastActiveDay === day);
@@ -785,11 +1098,12 @@
       document.getElementById("statMeta").textContent = `Today (${day}) active users: ${todayUsers.length} • Last: ${state.analytics.lastSeenAt || "-"}`;
 
       document.getElementById("botUsersList").innerHTML = users.length
-        ? users.map(u => `<div class="queue-item"><span><b>${escapeHtml(u.name)}</b> (#${escapeHtml(u.id)}) • Bal: <b>${getBalance(u.id)} ETB</b> • <small style="color:var(--muted);">${escapeHtml(u.lastSeenAt || u.lastActiveDay || "")}</small></span><span class="badge ${u.lastActiveDay === day ? "ok" : ""}">${u.lastActiveDay === day ? "Active Today" : "Member"}</span></div>`).join("")
+        ? users.map(u => `<div class="queue-item"><span><b>${escapeHtml(u.name)}</b> (#${escapeHtml(u.id)}) • Prize Wallet: <b>${getBalance(u.id)} ETB</b> • <small style="color:var(--muted);">${escapeHtml(u.lastSeenAt || u.lastActiveDay || "")}</small></span><span class="badge ${u.lastActiveDay === day ? "ok" : ""}">${u.lastActiveDay === day ? "Active Today" : "Member"}</span></div>`).join("")
         : `<div class="desc">No Telegram users recorded yet.</div>`;
     }
 
     function renderAdminIdsList() {
+      if (!hasAdminAccess()) return;
       const ids = state.adminIds || [];
       document.getElementById("adminIdsList").innerHTML = ids.map(id => `<div class="queue-item"><span><b>TG ID:</b> ${escapeHtml(id)}</span>${ids.length > 1 ? `<button type="button" class="danger" onclick="removeAdminId(${Number(id)})">Remove</button>` : `<span class="badge ok">Primary</span>`}</div>`).join("");
     }
@@ -800,15 +1114,16 @@
     function resetAdminsToDefault() { if (!hasAdminAccess()) return; state.adminIds = [...DEFAULT_ADMIN_IDS]; saveState(); renderAdminIdsList(); applyAdminVisibility(); }
 
     function switchTab(tab, btn) {
-      if (tab === "admin" && !hasAdminAccess()) return;
+      if (tab === "admin" && !hasAdminAccess()) { tab = "home"; btn = document.querySelector('.bottom-nav button[data-tab="home"]'); }
       document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
       const target = document.getElementById("sec-" + tab);
       if (target) target.classList.add("active");
       document.querySelectorAll(".bottom-nav button").forEach(b => b.classList.remove("active"));
       if (btn) btn.classList.add("active");
       applyAdminVisibility();
+      if (tab === "home" || tab === "1v1") renderOneVOne();
       if (tab === "invite") renderInvite();
-      if (tab === "posts") { markPostsRead(); renderPosts(); }
+      if (tab === "posts") { markPostsRead(); renderGameRules(); renderPosts(); }
       if (tab === "standings") renderStandings();
       if (tab === "chat") renderChat();
       if (tab === "admin") renderAdmin();
@@ -837,19 +1152,14 @@
     function dismissNotifBanner() { if (state.posts[0]) bannerDismissedId = state.posts[0].id; document.getElementById("latestNotifBanner").classList.remove("show"); }
     function markPostsRead() { state.lastSeenPostCount = state.posts.length; writeStorage(STORAGE_KEY, JSON.stringify(state)); renderNotifications(); }
 
-    function toggleQuickPostForm() {
-      if (!hasAdminAccess()) return;
-      const box = document.getElementById("quickPostBox");
-      box.style.display = box.style.display === "none" ? "block" : "none";
-    }
+    function toggleQuickPostForm() { if (!hasAdminAccess()) return; const box = document.getElementById("quickPostBox"); box.style.display = box.style.display === "none" ? "block" : "none"; }
     function publishQuickPost() {
       if (!hasAdminAccess()) return;
       const title = document.getElementById("quickPostTitle").value.trim(), deadline = document.getElementById("quickPostDeadline").value.trim(), body = document.getElementById("quickPostBody").value.trim();
       if (!title || !body) return;
       state.posts.unshift({ id: "p-" + Date.now(), title, deadline, body, time: new Date().toLocaleString() });
       document.getElementById("quickPostTitle").value = ""; document.getElementById("quickPostDeadline").value = ""; document.getElementById("quickPostBody").value = "";
-      document.getElementById("quickPostBox").style.display = "none";
-      bannerDismissedId = null; saveState(); renderNotifications(); renderPosts(); showToast(tr("saved"));
+      document.getElementById("quickPostBox").style.display = "none"; bannerDismissedId = null; saveState(); renderNotifications(); renderPosts(); showToast(tr("saved"));
     }
     function publishCommunityPost() {
       if (!hasAdminAccess()) return;
@@ -883,13 +1193,55 @@
       const s = Math.floor(diff / 1000);
       return `${Math.floor(s / 86400)}d ${Math.floor((s % 86400) / 3600)}h ${Math.floor((s % 3600) / 60)}m ${s % 60}s`;
     }
+    function formatStartDate(ms) {
+      if (!ms) return "";
+      return new Date(Number(ms)).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
 
     function isPlayerInTournament(tourney) { return tgAccount.linked && (tourney.approvedPlayers || []).some(p => Number(p.id) === Number(tgAccount.id)); }
     function canAccessTournamentChat(tourney) { return hasAdminAccess() || isPlayerInTournament(tourney); }
     function canAccessMatchChat(p1, p2) { return hasAdminAccess() || (tgAccount.linked && (Number(tgAccount.id) === Number(p1.id) || Number(tgAccount.id) === Number(p2.id))); }
 
+    function renderPlayerAvatar(player) {
+      const name = player?.name || "P";
+      const initials = (name.replace(/^@/, "")[0] || "P").toUpperCase();
+      if (player?.photo) return `<img class="player-avatar" src="${player.photo}" alt="${escapeHtml(name)}" />`;
+      return `<span class="player-avatar">${escapeHtml(initials)}</span>`;
+    }
+
+    function triggerPlayerPhotoUpload(tid, uid) {
+      if (!hasAdminAccess()) return;
+      photoTargetTid = tid; photoTargetUid = Number(uid);
+      const inp = document.getElementById("playerPhotoInput");
+      inp.value = ""; inp.click();
+    }
+    function onPlayerPhotoPicked(e) {
+      if (!hasAdminAccess()) return;
+      const file = e.target.files?.[0];
+      if (!file || !photoTargetTid || !photoTargetUid) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const tourney = state.tournaments.find(x => x.id === photoTargetTid);
+        const p = (tourney?.approvedPlayers || []).find(x => Number(x.id) === Number(photoTargetUid));
+        if (p) { p.photo = String(reader.result || ""); saveState(); renderStandings(); showToast("Player photo saved"); }
+        photoTargetTid = null; photoTargetUid = null;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function toggleEliminatePlayer(tid, uid) {
+      if (!hasAdminAccess()) return;
+      const tourney = state.tournaments.find(x => x.id === tid); if (!tourney) return;
+      const elim = new Set((tourney.eliminatedIds || []).map(Number));
+      const numUid = Number(uid);
+      if (elim.has(numUid)) elim.delete(numUid); else elim.add(numUid);
+      tourney.eliminatedIds = Array.from(elim);
+      saveState(); renderStandings(); showToast(elim.has(numUid) ? "Marked Eliminated" : "Restored to Confirmed");
+    }
+
     function openTournamentChat(tid) {
       const tourney = state.tournaments.find(x => x.id === tid); if (!tourney) return;
+      clearRoomReply();
       activeChatRoom = { mode: "tournament", roomKey: tourney.id, allowed: canAccessTournamentChat(tourney) };
       document.getElementById("roomChatTitle").textContent = `${tourney.title} — ${tr("tournamentChat")}`;
       document.getElementById("roomChatSubtitle").textContent = "";
@@ -900,6 +1252,7 @@
 
     function openMatchChat(tid, p1, p2) {
       const roomKey = `${tid}__${[Number(p1.id), Number(p2.id)].sort((a, b) => a - b).join("_vs_")}`;
+      clearRoomReply();
       activeChatRoom = { mode: "match", roomKey, allowed: canAccessMatchChat(p1, p2) };
       document.getElementById("roomChatTitle").textContent = `${p1.name} vs ${p2.name} — ${tr("matchChat")}`;
       document.getElementById("roomChatSubtitle").textContent = "";
@@ -910,12 +1263,62 @@
 
     function formatSender(m) { return (hasAdminAccess() && m.uid) ? `${m.user} (#${m.uid})` : m.user; }
 
+    function scrollToMsg(boxId, msgId) {
+      const box = document.getElementById(boxId);
+      const target = box?.querySelector(`[data-msg-id="${CSS.escape(String(msgId))}"]`);
+      if (!target) return;
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.add("flash");
+      setTimeout(() => target.classList.remove("flash"), 1000);
+    }
+
+    function renderMsgItem(m, idx, onReplyFnName, boxId, isAdminMonitor = false) {
+      const msgId = m.id || `m-${idx}`;
+      const quote = m.replyTo
+        ? `<div class="reply-quote" onclick="scrollToMsg('${boxId}','${escapeHtml(m.replyTo.id)}')"><b>${escapeHtml(m.replyTo.user)}:</b> ${escapeHtml(m.replyTo.text)}</div>`
+        : "";
+      const delBtn = isAdminMonitor
+        ? ` <button type="button" class="danger" style="padding:1px 6px;font-size:10px;" onclick="deleteAdminChatMessage(${idx})">Del</button>`
+        : "";
+      return `<div class="msg" data-msg-id="${escapeHtml(msgId)}"><div class="msg-head"><b>${escapeHtml(formatSender(m))}</b><span>${escapeHtml(m.time)} <button type="button" class="msg-reply-btn" onclick="${onReplyFnName}(${idx})">Reply</button>${delBtn}</span></div>${quote}<div>${escapeHtml(m.text)}</div></div>`;
+    }
+
+    function setChatReply(idx) {
+      const m = state.chat[idx]; if (!m) return;
+      replyTargetGlobal = { id: m.id || `m-${idx}`, user: m.user, text: String(m.text || "").slice(0, 80) };
+      document.getElementById("chatReplyText").textContent = `Reply to ${replyTargetGlobal.user}: ${replyTargetGlobal.text}`;
+      document.getElementById("chatReplyChip").classList.add("show");
+      document.getElementById("chatInput")?.focus();
+    }
+    function clearChatReply() { replyTargetGlobal = null; document.getElementById("chatReplyChip")?.classList.remove("show"); }
+
+    function setRoomReply(idx) {
+      if (!activeChatRoom) return;
+      const store = activeChatRoom.mode === "match" ? state.matchChats : state.tournamentChats;
+      const m = (store[activeChatRoom.roomKey] || [])[idx]; if (!m) return;
+      replyTargetRoom = { id: m.id || `m-${idx}`, user: m.user, text: String(m.text || "").slice(0, 80) };
+      document.getElementById("roomReplyText").textContent = `Reply to ${replyTargetRoom.user}: ${replyTargetRoom.text}`;
+      document.getElementById("roomReplyChip").classList.add("show");
+      document.getElementById("roomChatInput")?.focus();
+    }
+    function clearRoomReply() { replyTargetRoom = null; document.getElementById("roomReplyChip")?.classList.remove("show"); }
+
+    function setAdminReply(idx) {
+      const msgs = getAdminMonitorMessages();
+      const m = msgs[idx]; if (!m) return;
+      replyTargetAdmin = { id: m.id || `m-${idx}`, user: m.user, text: String(m.text || "").slice(0, 80) };
+      document.getElementById("adminReplyText").textContent = `Reply to ${replyTargetAdmin.user}: ${replyTargetAdmin.text}`;
+      document.getElementById("adminReplyChip").classList.add("show");
+      document.getElementById("adminMonitorInput")?.focus();
+    }
+    function clearAdminReply() { replyTargetAdmin = null; document.getElementById("adminReplyChip")?.classList.remove("show"); }
+
     function renderRoomChat() {
       if (!activeChatRoom) return;
       const store = activeChatRoom.mode === "match" ? state.matchChats : state.tournamentChats;
       const msgs = store[activeChatRoom.roomKey] || [];
       const box = document.getElementById("roomChatBox");
-      box.innerHTML = msgs.map(m => `<div class="msg"><div class="msg-head"><b>${escapeHtml(formatSender(m))}</b><span>${escapeHtml(m.time)}</span></div><div>${escapeHtml(m.text)}</div></div>`).join("");
+      box.innerHTML = msgs.map((m, i) => renderMsgItem(m, i, "setRoomReply", "roomChatBox")).join("");
       box.scrollTop = box.scrollHeight;
     }
 
@@ -924,8 +1327,12 @@
       const input = document.getElementById("roomChatInput"), text = input.value.trim(); if (!text) return;
       const store = activeChatRoom.mode === "match" ? state.matchChats : state.tournamentChats;
       if (!store[activeChatRoom.roomKey]) store[activeChatRoom.roomKey] = [];
-      store[activeChatRoom.roomKey].push({ user: hasAdminAccess() ? `Admin • ${tgAccount.displayName}` : tgAccount.displayName, uid: tgAccount.id, text, time: new Date().toLocaleTimeString() });
-      input.value = ""; saveState(); renderRoomChat(); if (hasAdminAccess()) renderAdminChatMonitor();
+      store[activeChatRoom.roomKey].push({
+        id: "msg-" + Date.now(),
+        user: hasAdminAccess() ? `Admin • ${tgAccount.displayName}` : tgAccount.displayName,
+        uid: tgAccount.id, text, replyTo: replyTargetRoom || null, time: new Date().toLocaleTimeString()
+      });
+      input.value = ""; clearRoomReply(); saveState(); renderRoomChat(); renderOneVOne(); if (hasAdminAccess()) renderAdminChatMonitor();
     }
 
     function openTableForTournament(tid) {
@@ -941,7 +1348,7 @@
       const grid = document.getElementById("tournamentGrid");
       if (!list.length) {
         grid.innerHTML = `<div class="card" style="grid-column:1/-1;"><div class="card-body" style="text-align:center;padding:24px 16px;"><h3 style="margin:0 0 6px;">${currentLang === "am" ? "ገና ውድድር አልተፈጠረም" : "No tournaments yet"}</h3>${hasAdminAccess() ? `<button type="button" class="primary" onclick="openTourneyModal()">${tr("addTourney")}</button>` : ""}</div></div>`;
-        applyAdminVisibility(); return;
+        renderOneVOne(); applyAdminVisibility(); return;
       }
       grid.innerHTML = list.map(tourney => {
         const players = tourney.approvedPlayers || [], count = players.length, isFull = count >= tourney.maxPlayers;
@@ -950,8 +1357,10 @@
         const tMsgCount = (state.tournamentChats[tourney.id] || []).length;
         const actionBtn = isConfirmed ? `<span class="badge ok">Confirmed</span>` : isPending ? `<span class="badge pend">Pending</span>` : isFull ? `<button type="button" disabled>FULL</button>` : `<button type="button" class="primary" onclick="openJoinModal('${tourney.id}')">${tr("join")}</button>`;
         const adminBtns = hasAdminAccess() ? `<div class="row" style="margin-top:10px;"><button type="button" onclick="openTourneyModal('${tourney.id}')">Edit</button><button type="button" class="danger" onclick="deleteTournament('${tourney.id}')">Delete</button></div>` : "";
-        return `<div class="card">${tourney.banner ? `<img class="banner" src="${tourney.banner}" alt="${escapeHtml(tourney.title)}" />` : `<div class="banner-placeholder">${escapeHtml(tourney.game)} • KNOCKOUT</div>`}<div class="card-body"><div class="row"><strong>${escapeHtml(tourney.title)}</strong><span class="badge ${isFull ? "full" : ""}">${count}/${tourney.maxPlayers}</span></div>${tourney.description ? `<p class="desc">${escapeHtml(tourney.description)}</p>` : ""}<div class="meta-grid"><div class="meta-box"><span>Fee</span><b>${tourney.fee} ETB</b></div><div class="meta-box"><span>Prize</span><b class="prize">${escapeHtml(tourney.prize || "TBA")}</b></div></div><div class="countdown" data-start="${tourney.startAt}">${formatCountdown(tourney.startAt)}</div><div class="row"><button type="button" onclick="openTournamentChat('${tourney.id}')">${tr("tournamentChat")} (${tMsgCount})</button><button type="button" onclick="openTableForTournament('${tourney.id}')">Knockout</button>${actionBtn}</div>${adminBtns}</div></div>`;
+        const prizeBreakdown = [tourney.prize1 ? `1st: ${tourney.prize1}` : "", tourney.prize2 ? `2nd: ${tourney.prize2}` : ""].filter(Boolean).join(" • ");
+        return `<div class="card">${tourney.banner ? `<img class="banner" src="${tourney.banner}" alt="${escapeHtml(tourney.title)}" />` : `<div class="banner-placeholder">${escapeHtml(tourney.game)} • KNOCKOUT</div>`}<div class="card-body"><div class="row"><strong>${escapeHtml(tourney.title)}</strong><span class="badge ${isFull ? "full" : ""}">${count}/${tourney.maxPlayers}</span></div>${tourney.description ? `<p class="desc">${escapeHtml(tourney.description)}</p>` : ""}<div class="meta-grid"><div class="meta-box"><span>Fee</span><b>${tourney.fee} ETB</b></div><div class="meta-box"><span>Prize</span><b class="prize">${escapeHtml(tourney.prize || "TBA")}</b></div></div>${prizeBreakdown ? `<div class="prize-sub">${escapeHtml(prizeBreakdown)}</div>` : ""}<div class="countdown" data-start="${tourney.startAt}"><span>${escapeHtml(formatStartDate(tourney.startAt))}</span><b class="cd-val">${formatCountdown(tourney.startAt)}</b></div><div class="row"><button type="button" onclick="openTournamentChat('${tourney.id}')">${tr("tournamentChat")} (${tMsgCount})</button><button type="button" onclick="openTableForTournament('${tourney.id}')">${tr("tableBtn")}</button>${actionBtn}</div>${adminBtns}</div></div>`;
       }).join("");
+      renderOneVOne();
       applyAdminVisibility();
     }
 
@@ -967,6 +1376,8 @@
       document.getElementById("tGame").value = tourney ? tourney.game : "DLS";
       document.getElementById("tFee").value = tourney ? tourney.fee : 50;
       document.getElementById("tPrize").value = tourney ? (tourney.prize || "") : "";
+      document.getElementById("tPrize1").value = tourney ? (tourney.prize1 || "") : "";
+      document.getElementById("tPrize2").value = tourney ? (tourney.prize2 || "") : "";
       document.getElementById("tMax").value = tourney ? tourney.maxPlayers : 16;
       document.getElementById("tStart").value = toLocalInputValue(tourney ? tourney.startAt : Date.now() + 86400000);
       document.getElementById("tRounds").value = (tourney?.rounds || ["Round of 8", "Round of 4", "Final"]).join(", ");
@@ -979,7 +1390,10 @@
       if (!hasAdminAccess()) return;
       const title = document.getElementById("tTitle").value.trim() || "Tournament";
       const game = document.getElementById("tGame").value, format = "knockout";
-      const fee = Number(document.getElementById("tFee").value) || 0, prize = document.getElementById("tPrize").value.trim();
+      const fee = Number(document.getElementById("tFee").value) || 0;
+      const prize = document.getElementById("tPrize").value.trim();
+      const prize1 = document.getElementById("tPrize1").value.trim();
+      const prize2 = document.getElementById("tPrize2").value.trim();
       const maxPlayers = Math.max(2, Number(document.getElementById("tMax").value) || 16);
       const parsedStart = document.getElementById("tStart").value ? new Date(document.getElementById("tStart").value).getTime() : NaN;
       const startAt = Number.isFinite(parsedStart) ? parsedStart : Date.now() + 86400000;
@@ -989,9 +1403,9 @@
       const commit = (bannerData) => {
         if (editingTourneyId) {
           const tourney = state.tournaments.find(x => x.id === editingTourneyId);
-          if (tourney) { Object.assign(tourney, { title, game, format, fee, prize, maxPlayers, startAt, rounds: rounds.length ? rounds : ["Round of 8", "Round of 4", "Final"], description }); if (bannerData) tourney.banner = bannerData; }
+          if (tourney) { Object.assign(tourney, { title, game, format, fee, prize, prize1, prize2, maxPlayers, startAt, rounds: rounds.length ? rounds : ["Round of 8", "Round of 4", "Final"], description }); if (bannerData) tourney.banner = bannerData; }
         } else {
-          state.tournaments.push({ id: "t-" + Date.now(), title, game, format, rounds: rounds.length ? rounds : ["Round of 8", "Round of 4", "Final"], fee, prize, description, maxPlayers, startAt, banner: bannerData || "", approvedPlayers: [] });
+          state.tournaments.push({ id: "t-" + Date.now(), title, game, format, rounds: rounds.length ? rounds : ["Round of 8", "Round of 4", "Final"], fee, prize, prize1, prize2, description, maxPlayers, startAt, banner: bannerData || "", approvedPlayers: [], eliminatedIds: [] });
         }
         editingTourneyId = null; saveState(); renderHome(); renderStandingsSelect(); closeModal("tourneyModal"); showToast(tr("saved"));
       };
@@ -1007,13 +1421,15 @@
       if (isPlayerInTournament(tourney)) return showToast("Already confirmed");
       if (state.pendingRegistrations.some(r => r.tourneyId === tourney.id && Number(r.uid) === Number(tgAccount.id))) return showToast("Already pending approval");
       activeJoinTourneyId = id; document.getElementById("joinTitle").textContent = tourney.title;
-      document.getElementById("joinPayInfo").innerHTML = `<div>Fee: <b>${tourney.fee} ETB</b> • Balance: <b>${getBalance()} ETB</b></div><div style="margin-top:4px;">Balance will be deducted after Admin approves.</div>`;
+      const methods = (state.paymentMethods || []).map(pm => `<b>${escapeHtml(pm.name)}:</b> ${escapeHtml(pm.value)}`).join(" • ");
+      document.getElementById("joinPayInfo").innerHTML = `<div>Fee: <b>${tourney.fee} ETB</b> (Paid externally — Prize Wallet is never deducted)</div><div style="margin-top:4px;">${methods}</div>`;
       document.getElementById("joinTxId").value = ""; document.getElementById("joinModal").classList.add("open");
     }
 
     function submitJoinRequest() {
       if (!requireTelegramAccount("register")) return;
-      const txId = document.getElementById("joinTxId").value.trim() || "Wallet";
+      const txId = document.getElementById("joinTxId").value.trim();
+      if (!txId) return showToast("Enter payment TX ID / reference");
       const tourney = state.tournaments.find(x => x.id === activeJoinTourneyId);
       if (!tourney) return;
       if (isPlayerInTournament(tourney) || state.pendingRegistrations.some(r => r.tourneyId === tourney.id && Number(r.uid) === Number(tgAccount.id))) return;
@@ -1035,8 +1451,7 @@
       if (!tourney) return;
       const rounds = document.getElementById("roundListInput").value.split(",").map(s => s.trim()).filter(Boolean);
       if (!rounds.length) return;
-      tourney.rounds = rounds;
-      saveState(); closeModal("roundModal"); renderStandings(); showToast(tr("saved"));
+      tourney.rounds = rounds; saveState(); closeModal("roundModal"); renderStandings(); showToast(tr("saved"));
     }
 
     function renderStandingsSelect() {
@@ -1047,66 +1462,230 @@
 
     function ensureKnockout(tid) { if (!state.knockouts[tid]) state.knockouts[tid] = []; return state.knockouts[tid]; }
 
+    function generateNextKnockoutRound() {
+      if (!hasAdminAccess()) return;
+      const tid = document.getElementById("standingsTourney").value;
+      const tourney = state.tournaments.find(x => x.id === tid); if (!tourney) return;
+      const matches = ensureKnockout(tid);
+      if (matches.some(m => !m.winner)) return showToast("Finish current round winners first");
+      let pool;
+      if (!matches.length) {
+        const elim = new Set((tourney.eliminatedIds || []).map(Number));
+        pool = (tourney.approvedPlayers || []).filter(p => !elim.has(Number(p.id)));
+      } else {
+        const lastRound = matches[matches.length - 1].round;
+        pool = matches.filter(m => m.round === lastRound && m.winner).map(m => ({ id: m.winnerId || null, name: m.winner }));
+      }
+      if (pool.length < 2) return showToast("Need at least 2 players/winners");
+      const roundName = !matches.length ? (tourney.rounds?.[0] || "Round 1") : (pool.length === 2 ? "Final" : `Round ${new Set(matches.map(m => m.round)).size + 1}`);
+      pool.sort(() => Math.random() - 0.5);
+      for (let i = 0; i < pool.length; i += 2) {
+        const a = pool[i], b = pool[i + 1];
+        matches.push({ id: "ko-" + Date.now() + "-" + i, round: roundName, home: a.name, homeId: a.id, homeScore: "", away: b ? b.name : "BYE", awayId: b ? b.id : null, awayScore: "", winner: b ? "" : a.name, winnerId: b ? null : a.id, loser: b ? "" : "BYE", loserId: null, time: new Date().toLocaleTimeString() });
+      }
+      window._openRounds = window._openRounds || new Set();
+      window._openRounds.add(roundName);
+      saveState(); renderStandings(); showToast(`${roundName} generated`);
+    }
+
+    function pickKnockoutWinner(tid, matchId, side) {
+      if (!hasAdminAccess()) return;
+      const tourney = state.tournaments.find(x => x.id === tid);
+      const m = ensureKnockout(tid).find(x => x.id === matchId);
+      if (!tourney || !m) return;
+      const winName = side === "a" ? m.home : m.away, winId = side === "a" ? m.homeId : m.awayId;
+      const loseName = side === "a" ? m.away : m.home, loseId = side === "a" ? m.awayId : m.homeId;
+      m.winner = winName; m.winnerId = winId; m.loser = loseName; m.loserId = loseId;
+      tourney.eliminatedIds = Array.from(new Set([...(tourney.eliminatedIds || []).map(Number), ...(loseId ? [Number(loseId)] : [])]));
+      saveState(); renderStandings();
+    }
+
+    function resetKnockoutMatch(tid, matchId) {
+      if (!hasAdminAccess()) return;
+      const tourney = state.tournaments.find(x => x.id === tid);
+      const m = ensureKnockout(tid).find(x => x.id === matchId);
+      if (!tourney || !m) return;
+      if (m.loserId) tourney.eliminatedIds = (tourney.eliminatedIds || []).filter(id => Number(id) !== Number(m.loserId));
+      m.winner = ""; m.winnerId = null; m.loser = ""; m.loserId = null;
+      saveState(); renderStandings();
+    }
+
     function deleteKnockoutMatch(tid, matchId) {
       if (!hasAdminAccess()) return;
       state.knockouts[tid] = ensureKnockout(tid).filter(m => m.id !== matchId);
       saveState(); renderStandings();
     }
 
+    function toggleRoundAcc(rName) {
+      window._openRounds = window._openRounds || new Set();
+      if (window._openRounds.has(rName)) window._openRounds.delete(rName);
+      else window._openRounds.add(rName);
+      renderStandings();
+    }
+
     function renderStandings() {
       const tid = document.getElementById("standingsTourney").value;
       const tourney = state.tournaments.find(x => x.id === tid);
       const matches = ensureKnockout(tid);
-      const roundsInfo = (tourney?.rounds || []).length ? `<div class="badge" style="margin-bottom:8px;">Rounds: ${escapeHtml((tourney.rounds || []).join(" → "))}</div>` : "";
-      document.getElementById("knockoutResults").innerHTML = roundsInfo + (matches.length
-        ? matches.map(m => `<div class="ko-item"><div class="row"><strong>${escapeHtml(m.round || "Knockout")} • ${escapeHtml(m.home)} VS ${escapeHtml(m.away)}</strong><div class="row"><small style="color:var(--muted);">${escapeHtml(m.time)}</small>${hasAdminAccess() ? `<button type="button" class="danger" style="padding:2px 7px;font-size:11px;" onclick="deleteKnockoutMatch('${tid}','${m.id}')">Delete</button>` : ""}</div></div><div class="ko-status ko-win">${escapeHtml(m.winner)} — አልፏል (Advanced)</div><div class="ko-status ko-out">${escapeHtml(m.loser)} — ወድቋል (Eliminated)</div></div>`).join("")
-        : `<div class="card"><div class="card-body"><span class="desc">No knockout matches yet.</span></div></div>`);
 
-      const approved = (tourney?.approvedPlayers || []).map(p => `<div class="queue-item"><span><b>${escapeHtml(p.name)}</b></span><span class="badge ok">Confirmed</span></div>`);
-      const pending = state.pendingRegistrations.filter(r => r.tourneyId === tid).map(r => `<div class="queue-item"><span><b>${escapeHtml(r.player)}</b></span><span class="badge pend">Pending</span></div>`);
+      // Champion detection (Final match winner or last completed knockout match)
+      const finalMatch = [...matches].reverse().find(m =>
+        m.winner && (/final/i.test(m.round || "") || matches.indexOf(m) === matches.length - 1)
+      );
+      const championName = finalMatch?.winner || "";
+      const championPlayer = (tourney?.approvedPlayers || []).find(p => p.name === championName || Number(p.id) === Number(finalMatch?.winnerId));
+      const prizeAmt = parseInt(String(tourney?.prize1 || tourney?.prize || "0").replace(/[^\d]/g, ""), 10) || 0;
+
+      const championHtml = championName
+        ? `<div class="champion-banner">
+            <div class="row">
+              <div>
+                <div class="champion-kicker">🏆 Tournament Champion</div>
+                <div class="champion-name">${escapeHtml(championName)}</div>
+                <div class="desc" style="color:var(--text);">${escapeHtml(tourney?.title || "")}${tourney?.prize1 ? ` • 1st Prize: ${escapeHtml(tourney.prize1)}` : (tourney?.prize ? ` • Prize: ${escapeHtml(tourney.prize)}` : "")}</div>
+              </div>
+              ${hasAdminAccess() && championPlayer?.id && prizeAmt > 0
+                ? `<button type="button" class="primary" onclick="quickCreditChampion(${Number(championPlayer.id)}, ${prizeAmt}, '${escapeHtml(championName).replace(/'/g, "&#39;")}')">+ Credit ${prizeAmt} ETB</button>`
+                : `<span class="badge champ">🏆 Champion</span>`}
+            </div>
+          </div>`
+        : "";
+
+      // Next Matchup card
+      const nextMatch = matches.find(m => !m.winner) || matches[matches.length - 1];
+      const nextMatchHtml = nextMatch
+        ? `<div class="next-matchup-card">
+            <div class="next-matchup-label">Next Matchup</div>
+            <div style="margin-top:4px;font-size:14px;font-weight:800;">
+              ${escapeHtml(nextMatch.home)} <span class="next-matchup-vs">VS</span> ${escapeHtml(nextMatch.away)}
+            </div>
+            <div class="round-pair-sub">${escapeHtml(nextMatch.round || "Round")} • ${nextMatch.winner ? "complete" : "scheduled"}</div>
+          </div>`
+        : "";
+
+      // Accordion rounds
+      const openRoundSet = window._openRounds || new Set();
+      const playersCount = (tourney?.approvedPlayers || []).length;
+      const grouped = {};
+      matches.forEach(m => {
+        const r = m.round || "Round 1";
+        if (!grouped[r]) grouped[r] = [];
+        grouped[r].push(m);
+      });
+      const roundNames = Object.keys(grouped);
+      if (roundNames.length && !openRoundSet.size) openRoundSet.add(roundNames[0]);
+      window._openRounds = openRoundSet;
+
+      const roundsHtml = roundNames.length
+        ? roundNames.map((rName, idx) => {
+            const list = grouped[rName];
+            const slots = Math.max(playersCount || list.length * 2, list.length * 2) / Math.pow(2, idx);
+            const isOpen = openRoundSet.has(rName);
+            return `<div class="round-acc ${isOpen ? "open" : ""}">
+              <button type="button" class="round-acc-head" onclick="toggleRoundAcc('${escapeHtml(rName).replace(/'/g, "&#39;")}')">
+                <span>${isOpen ? "▾" : "▸"} ${escapeHtml(rName)}</span>
+                <span style="color:var(--muted);font-size:12px;">${Math.round(slots)} slots</span>
+              </button>
+              <div class="round-acc-body">
+                ${list.map(m => {
+                  const scoreTxt = (m.homeScore !== "" && m.homeScore !== undefined && m.awayScore !== "" && m.awayScore !== undefined) ? ` (${m.homeScore}-${m.awayScore})` : "";
+                  return `<div class="round-pair-row">
+                    <div class="row">
+                      <strong>${escapeHtml(m.home)} <span class="next-matchup-vs">VS</span> ${escapeHtml(m.away)}${escapeHtml(scoreTxt)}</strong>
+                      ${hasAdminAccess() ? `<div class="row">
+                        <button type="button" style="padding:2px 7px;font-size:11px;" onclick="openDirectScoreModal('${m.id}')">Score</button>
+                        <button type="button" class="danger" style="padding:2px 7px;font-size:11px;" onclick="deleteKnockoutMatch('${tid}','${m.id}')">Del</button>
+                      </div>` : ""}
+                    </div>
+                    <div class="round-pair-sub">${m.winner ? `complete · <span class="round-pair-winner">Winner: ${escapeHtml(m.winner)}</span>` : `scheduled`}</div>
+                    ${hasAdminAccess() ? `<div class="row" style="margin-top:6px;">
+                      ${!m.winner
+                        ? `<button type="button" class="primary" style="padding:3px 7px;font-size:11px;" onclick="pickKnockoutWinner('${tid}','${m.id}','a')">${escapeHtml(m.home)} Win</button>
+                           <button type="button" class="blue" style="padding:3px 7px;font-size:11px;" onclick="pickKnockoutWinner('${tid}','${m.id}','b')">${escapeHtml(m.away)} Win</button>`
+                        : `<button type="button" class="warn" style="padding:3px 7px;font-size:11px;" onclick="resetKnockoutMatch('${tid}','${m.id}')">Reset</button>`}
+                    </div>` : ""}
+                  </div>`;
+                }).join("")}
+              </div>
+            </div>`;
+          }).join("")
+        : `<div class="card"><div class="card-body"><span class="desc">No knockout matches yet.</span></div></div>`;
+
+      document.getElementById("knockoutResults").innerHTML = championHtml + nextMatchHtml + roundsHtml;
+
+      const elimSet = new Set((tourney?.eliminatedIds || []).map(Number));
+      const approved = (tourney?.approvedPlayers || []).map(p => {
+        const isElim = elimSet.has(Number(p.id));
+        const isChamp = championName && (p.name === championName || (championPlayer && Number(p.id) === Number(championPlayer.id)));
+        return `<div class="queue-item"><div class="row">${renderPlayerAvatar(p)}<b>${escapeHtml(p.name)}</b>${isChamp ? `<span class="badge champ">🏆 Champion</span>` : ""}</div><div class="row"><span class="badge ${isElim ? "elim" : "ok"}">${isElim ? "Eliminated" : "Confirmed"}</span>${hasAdminAccess() ? `<button type="button" class="${isElim ? "primary" : "warn"}" onclick="toggleEliminatePlayer('${tid}',${Number(p.id)})">${isElim ? "Restore" : "Eliminate"}</button><button type="button" onclick="triggerPlayerPhotoUpload('${tid}',${Number(p.id)})">Photo</button>` : ""}</div></div>`;
+      });
+      const pending = state.pendingRegistrations.filter(r => r.tourneyId === tid).map(r => `<div class="queue-item"><div class="row">${renderPlayerAvatar(r)}<b>${escapeHtml(r.player)}</b></div><span class="badge pend">Pending</span></div>`);
       document.getElementById("registeredTableList").innerHTML = (approved.concat(pending)).join("") || `<div class="desc">No players registered yet.</div>`;
 
       const players = tourney ? (tourney.approvedPlayers || []) : [], fixtures = [];
       for (let i = 0; i < players.length; i += 2) {
         if (players[i + 1]) {
           const p1 = players[i], p2 = players[i + 1], roomKey = `${tid}__${[Number(p1.id), Number(p2.id)].sort((a, b) => a - b).join("_vs_")}`;
-          fixtures.push(`<div class="queue-item"><span><b>${escapeHtml(p1.name)}</b> vs <b>${escapeHtml(p2.name)}</b></span><button type="button" class="blue" onclick='openMatchChat("${tid}", ${JSON.stringify(p1)}, ${JSON.stringify(p2)})'>${tr("matchChat")} (${(state.matchChats[roomKey] || []).length})</button></div>`);
+          fixtures.push(`<div class="queue-item"><div class="row">${renderPlayerAvatar(p1)}<b>${escapeHtml(p1.name)}</b><span style="color:var(--muted);">vs</span>${renderPlayerAvatar(p2)}<b>${escapeHtml(p2.name)}</b></div><button type="button" class="blue" onclick='openMatchChat("${tid}", ${JSON.stringify(p1)}, ${JSON.stringify(p2)})'>${tr("matchChat")} (${(state.matchChats[roomKey] || []).length})</button></div>`);
         }
       }
       document.getElementById("fixturesList").innerHTML = fixtures.join("");
+      applyAdminVisibility();
     }
 
     function syncWinnerSelect() {
       const a = document.getElementById("scHome").value.trim() || "Team A";
       const b = document.getElementById("scAway").value.trim() || "Team B";
+      const ha = document.getElementById("scHomeScore").value;
+      const aa = document.getElementById("scAwayScore").value;
       const sel = document.getElementById("scWinner");
-      sel.innerHTML = `<option value="${escapeHtml(a)}">${escapeHtml(a)}</option><option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`;
+      let autoWin = "";
+      if (ha !== "" && aa !== "" && Number(ha) !== Number(aa)) autoWin = Number(ha) > Number(aa) ? a : b;
+      sel.innerHTML = `<option value="">-- Pending --</option><option value="${escapeHtml(a)}">${escapeHtml(a)}</option><option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`;
+      if (autoWin) sel.value = autoWin;
     }
 
-    function openDirectScoreModal() {
+    function openDirectScoreModal(editId = null) {
       if (!hasAdminAccess()) return;
+      editingKoId = editId || null;
       const tid = document.getElementById("standingsTourney").value;
       const tourney = state.tournaments.find(x => x.id === tid);
-      document.getElementById("scoreModalTitle").textContent = "Add Knockout Match Result";
+      const existing = editId ? ensureKnockout(tid).find(x => x.id === editId) : null;
+      document.getElementById("scoreModalTitle").textContent = existing ? "Edit Knockout Match & Score" : "Add Knockout Match & Score";
       document.getElementById("scoreModalBtn").textContent = "Save Result";
-      document.getElementById("scRound").value = tourney?.rounds?.[0] || "Round of 8";
-      document.getElementById("scHome").value = ""; document.getElementById("scAway").value = "";
+      document.getElementById("scRound").value = existing?.round || tourney?.rounds?.[0] || "Round of 8";
+      document.getElementById("scHome").value = existing?.home || "";
+      document.getElementById("scAway").value = existing?.away || "";
+      document.getElementById("scHomeScore").value = existing?.homeScore ?? "";
+      document.getElementById("scAwayScore").value = existing?.awayScore ?? "";
       document.getElementById("scHome").oninput = syncWinnerSelect;
       document.getElementById("scAway").oninput = syncWinnerSelect;
+      document.getElementById("scHomeScore").oninput = syncWinnerSelect;
+      document.getElementById("scAwayScore").oninput = syncWinnerSelect;
       syncWinnerSelect();
+      if (existing?.winner) document.getElementById("scWinner").value = existing.winner;
       document.getElementById("scoreModal").classList.add("open");
     }
 
     function submitScore() {
       if (!hasAdminAccess()) return;
       const tid = document.getElementById("standingsTourney").value;
+      const tourney = state.tournaments.find(x => x.id === tid);
       const round = document.getElementById("scRound").value.trim() || "Knockout";
       const home = document.getElementById("scHome").value.trim(), away = document.getElementById("scAway").value.trim();
+      const homeScore = document.getElementById("scHomeScore").value;
+      const awayScore = document.getElementById("scAwayScore").value;
       const winner = document.getElementById("scWinner").value;
       if (!home || !away) return showToast("Enter both teams");
-      const loser = winner === home ? away : home;
-      ensureKnockout(tid).push({ id: "ko-" + Date.now(), round, home, away, winner, loser, time: new Date().toLocaleTimeString() });
-      saveState(); closeModal("scoreModal"); renderStandings(); showToast(tr("saved"));
+      const loser = winner ? (winner === home ? away : home) : "";
+      const list = ensureKnockout(tid);
+      if (editingKoId) { const m = list.find(x => x.id === editingKoId); if (m) Object.assign(m, { round, home, away, homeScore, awayScore, winner, loser }); }
+      else list.push({ id: "ko-" + Date.now(), round, home, away, homeScore, awayScore, winner, loser, time: new Date().toLocaleTimeString() });
+      if (tourney && loser) {
+        const lostPlayer = (tourney.approvedPlayers || []).find(p => p.name === loser);
+        if (lostPlayer) tourney.eliminatedIds = Array.from(new Set([...(tourney.eliminatedIds || []).map(Number), Number(lostPlayer.id)]));
+      }
+      editingKoId = null; saveState(); closeModal("scoreModal"); renderStandings(); showToast(tr("saved"));
     }
 
     function addTelegramGroupLink() {
@@ -1117,11 +1696,7 @@
       state.tgGroupLinks.push({ id: "tg-" + Date.now(), label: label.trim(), url: url.trim() });
       saveState(); renderChat();
     }
-    function deleteTelegramGroupLink(id) {
-      if (!hasAdminAccess()) return;
-      state.tgGroupLinks = state.tgGroupLinks.filter(g => g.id !== id);
-      saveState(); renderChat();
-    }
+    function deleteTelegramGroupLink(id) { if (!hasAdminAccess()) return; state.tgGroupLinks = state.tgGroupLinks.filter(g => g.id !== id); saveState(); renderChat(); }
 
     function renderChat() {
       const linksBox = document.getElementById("tgGroupLinksList");
@@ -1129,21 +1704,23 @@
         linksBox.innerHTML = (state.tgGroupLinks || []).map(g => `<span class="tg-link-btn"><a href="${escapeHtml(g.url)}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none;">${escapeHtml(g.label)}</a>${hasAdminAccess() ? `<button type="button" class="danger" style="padding:1px 6px;font-size:10px;" onclick="deleteTelegramGroupLink('${g.id}')">x</button>` : ""}</span>`).join("") || `<span class="desc">No Telegram groups added yet.</span>`;
       }
       const box = document.getElementById("chatBox");
-      box.innerHTML = state.chat.map(m => `<div class="msg"><div class="msg-head"><b>${escapeHtml(formatSender(m))}</b><span>${escapeHtml(m.time)}</span></div><div>${escapeHtml(m.text)}</div></div>`).join("");
+      box.innerHTML = state.chat.map((m, i) => renderMsgItem(m, i, "setChatReply", "chatBox")).join("");
       box.scrollTop = box.scrollHeight;
     }
     function sendChat() {
       if (!requireTelegramAccount("chat")) return;
       const input = document.getElementById("chatInput"), text = input.value.trim(); if (!text) return;
-      state.chat.push({ user: tgAccount.displayName, uid: tgAccount.id, text, time: new Date().toLocaleTimeString() });
-      input.value = ""; saveState(); renderChat(); if (hasAdminAccess()) renderAdminChatMonitor();
+      state.chat.push({ id: "msg-" + Date.now(), user: tgAccount.displayName, uid: tgAccount.id, text, replyTo: replyTargetGlobal || null, time: new Date().toLocaleTimeString() });
+      input.value = ""; clearChatReply(); saveState(); renderChat(); if (hasAdminAccess()) renderAdminChatMonitor();
     }
 
     function populateAdminChatRooms() {
+      if (!hasAdminAccess()) return;
       const scope = document.getElementById("adminChatScope").value, sel = document.getElementById("adminChatRoomSelect");
       if (scope === "global") sel.innerHTML = `<option value="global">Global</option>`;
       else if (scope === "tournament") sel.innerHTML = state.tournaments.map(x => `<option value="${x.id}">${escapeHtml(x.title)}</option>`).join("");
       else { const keys = Object.keys(state.matchChats || {}); sel.innerHTML = keys.length ? keys.map(k => `<option value="${escapeHtml(k)}">${escapeHtml(k)}</option>`).join("") : `<option value="">-</option>`; }
+      clearAdminReply();
       renderAdminChatMonitor();
     }
     function getAdminMonitorMessages() {
@@ -1153,20 +1730,21 @@
       return (state.matchChats && state.matchChats[room]) || [];
     }
     function renderAdminChatMonitor() {
+      if (!hasAdminAccess()) return;
       const box = document.getElementById("adminChatMonitorBox"); if (!box) return;
       const msgs = getAdminMonitorMessages();
-      box.innerHTML = msgs.map((m, idx) => `<div class="msg"><div class="msg-head"><b>${escapeHtml(m.user)} ${m.uid ? `(#${m.uid})` : ""}</b><span>${escapeHtml(m.time)} <button type="button" class="danger" style="padding:1px 6px;font-size:10px;" onclick="deleteAdminChatMessage(${idx})">Del</button></span></div><div>${escapeHtml(m.text)}</div></div>`).join("");
+      box.innerHTML = msgs.map((m, idx) => renderMsgItem(m, idx, "setAdminReply", "adminChatMonitorBox", true)).join("");
       box.scrollTop = box.scrollHeight;
     }
     function sendAdminMonitorMessage() {
       if (!hasAdminAccess()) return;
       const input = document.getElementById("adminMonitorInput"), text = input.value.trim(); if (!text) return;
       const scope = document.getElementById("adminChatScope").value, room = document.getElementById("adminChatRoomSelect").value;
-      const msg = { user: `Admin • ${tgAccount.displayName}`, uid: tgAccount.id || 5445649874, text, time: new Date().toLocaleTimeString() };
+      const msg = { id: "msg-" + Date.now(), user: `Admin • ${tgAccount.displayName}`, uid: tgAccount.id, text, replyTo: replyTargetAdmin || null, time: new Date().toLocaleTimeString() };
       if (scope === "global") state.chat.push(msg);
       else if (scope === "tournament" && room) { if (!state.tournamentChats[room]) state.tournamentChats[room] = []; state.tournamentChats[room].push(msg); }
       else if (scope === "match" && room) { if (!state.matchChats[room]) state.matchChats[room] = []; state.matchChats[room].push(msg); }
-      input.value = ""; saveState(); renderChat(); renderAdminChatMonitor();
+      input.value = ""; clearAdminReply(); saveState(); renderChat(); renderAdminChatMonitor();
     }
     function deleteAdminChatMessage(idx) {
       if (!hasAdminAccess()) return;
@@ -1177,37 +1755,40 @@
       saveState(); renderChat(); renderAdminChatMonitor();
     }
 
-    function toggleAdmin() {
-      const pin = document.getElementById("adminPinInput").value.trim();
-      if (!isAdmin && !isTelegramAdmin()) { if (!/^\d{6}$/.test(pin) || pin !== ADMIN_PIN) { alert(tr("wrongPin")); return; } isAdmin = true; }
-      else if (!isTelegramAdmin()) isAdmin = false;
-      document.getElementById("adminPinInput").value = ""; document.getElementById("adminControls").style.display = hasAdminAccess() ? "block" : "none";
-      applyAdminVisibility(); renderHome(); renderAdmin();
-    }
-
     function renderAdmin() {
       if (!hasAdminAccess()) return;
       document.getElementById("adminControls").style.display = "block";
       document.getElementById("rewardEditInput").value = state.rewardText || "";
       refreshAdminStats(); renderPaymentMethods(); renderAdminIdsList(); populateAdminChatRooms();
-      document.getElementById("pendingWalletReqs").innerHTML = (state.pendingWalletRequests || []).map(r => `<div class="queue-item" style="display:block;"><div class="row"><span><b>${escapeHtml(r.type.toUpperCase())}</b> • ${escapeHtml(r.player)} • <b>${r.amount} ETB</b> (${escapeHtml(r.ref || "No Tx ID")})</span><div><button type="button" class="primary" onclick="approveWalletRequest('${r.id}')">Approve</button><button type="button" class="danger" onclick="rejectWalletRequest('${r.id}')">Reject</button></div></div>${r.receipt ? `<img class="admin-receipt" src="${r.receipt}" alt="Receipt" />` : ""}</div>`).join("") || `<div class="desc">No pending wallet requests.</div>`;
-      document.getElementById("pendingRegs").innerHTML = state.pendingRegistrations.map(r => `<div class="queue-item"><span><b>${escapeHtml(r.player)}</b> -> ${escapeHtml(r.tourneyTitle)} (${r.fee || 0} ETB)</span><div><button type="button" class="primary" onclick="approveReg('${r.id}')">Approve</button><button type="button" class="danger" onclick="rejectReg('${r.id}')">Reject</button></div></div>`).join("");
-      document.getElementById("pendingScores").innerHTML = state.pendingScores.map(s => `<div class="queue-item"><span><b>${escapeHtml(s.home)}</b> vs <b>${escapeHtml(s.away)}</b></span><div><button type="button" class="primary" onclick="approveScore('${s.id}')">Approve</button><button type="button" class="danger" onclick="rejectScore('${s.id}')">Reject</button></div></div>`).join("");
+      document.getElementById("pendingWalletReqs").innerHTML = (state.pendingWalletRequests || []).filter(r => r.type === "withdraw").map(r => `<div class="queue-item"><span><b>WITHDRAW</b> • ${escapeHtml(r.player)} • <b>${r.amount} ETB</b> (${escapeHtml(r.ref || "No Account")})</span><div><button type="button" class="primary" onclick="approveWalletRequest('${r.id}')">Paid</button><button type="button" class="warn" onclick="refundWalletRequest('${r.id}')">Refund</button></div></div>`).join("") || `<div class="desc">No pending withdraw requests.</div>`;
+      const pend1v1 = (state.oneVOneMatches || []).filter(m => m.status === "pending_admin");
+      document.getElementById("pendingOneVOneAdmin").innerHTML = pend1v1.length ? pend1v1.map(m => `<div class="queue-item"><span><b>1v1</b> • ${escapeHtml(m.challengerName)} vs ${escapeHtml(m.opponentName)} • Fee: ${m.fee} ETB</span><div><button type="button" class="primary" onclick="approveOneVOneMatch('${m.id}')">Approve</button><button type="button" class="danger" onclick="rejectOneVOneMatch('${m.id}')">Decline</button></div></div>`).join("") : `<div class="desc">No pending 1v1 approvals.</div>`;
+      document.getElementById("pendingRegs").innerHTML = state.pendingRegistrations.length
+        ? state.pendingRegistrations.map(r => `<div class="queue-item"><span><b>${escapeHtml(r.player)}</b> -> ${escapeHtml(r.tourneyTitle)} (TX: ${escapeHtml(r.txId || "-")})</span><div><button type="button" class="primary" onclick="approveReg('${r.id}')">Approve</button><button type="button" class="danger" onclick="rejectReg('${r.id}')">Decline</button></div></div>`).join("")
+        : `<div class="desc">No pending registrations.</div>`;
+      document.getElementById("pendingScores").innerHTML = state.pendingScores.map(s => `<div class="queue-item"><span><b>${escapeHtml(s.home)}</b> vs <b>${escapeHtml(s.away)}</b></span><div><button type="button" class="primary" onclick="approveScore('${s.id}')">Approve</button><button type="button" class="danger" onclick="rejectScore('${s.id}')">Decline</button></div></div>`).join("");
     }
     function approveReg(id) {
-      if (!hasAdminAccess()) return;
-      const idx = state.pendingRegistrations.findIndex(r => r.id === id); if (idx === -1) return;
-      const r = state.pendingRegistrations[idx], tourney = state.tournaments.find(x => x.id === r.tourneyId);
-      if (tourney && (tourney.approvedPlayers || []).length < tourney.maxPlayers && !tourney.approvedPlayers.some(p => Number(p.id) === Number(r.uid))) {
-        const fee = Number(r.fee ?? tourney.fee ?? 0);
-        const curBal = getBalance(r.uid);
-        if (fee > 0 && curBal < fee) return alert("Player has insufficient wallet balance.");
-        if (fee > 0) state.wallets[String(r.uid)] = curBal - fee;
-        tourney.approvedPlayers.push({ id: Number(r.uid), name: r.name || r.player });
-      }
-      state.pendingRegistrations.splice(idx, 1); saveState(); renderBalanceUI(); renderHome(); renderStandings(); renderAdmin();
+      if (!hasAdminAccess() || lockSet.has(id)) return;
+      lockSet.add(id);
+      try {
+        const idx = state.pendingRegistrations.findIndex(r => r.id === id); if (idx === -1) return;
+        const r = state.pendingRegistrations[idx], tourney = state.tournaments.find(x => x.id === r.tourneyId);
+        if (!tourney) { state.pendingRegistrations.splice(idx, 1); saveState(); renderAdmin(); return; }
+        if ((tourney.approvedPlayers || []).length >= tourney.maxPlayers) return showToast("Tournament is FULL");
+        const uidNum = Number(r.uid);
+        if (!tourney.approvedPlayers.some(p => Number(p.id) === uidNum)) {
+          tourney.approvedPlayers.push({ id: uidNum, name: r.name || r.player, photo: "" });
+        }
+        state.pendingRegistrations.splice(idx, 1);
+        saveState(); renderBalanceUI(); renderHome(); renderStandings(); renderAdmin(); showToast("Approved & Confirmed");
+      } finally { lockSet.delete(id); }
     }
-    function rejectReg(id) { if (!hasAdminAccess()) return; state.pendingRegistrations = state.pendingRegistrations.filter(r => r.id !== id); saveState(); renderAdmin(); }
+    function rejectReg(id) {
+      if (!hasAdminAccess()) return;
+      state.pendingRegistrations = state.pendingRegistrations.filter(r => r.id !== id);
+      saveState(); renderHome(); renderStandings(); renderAdmin(); showToast("Declined");
+    }
     function approveScore(id) {
       if (!hasAdminAccess()) return;
       const idx = state.pendingScores.findIndex(s => s.id === id); if (idx === -1) return;
@@ -1215,27 +1796,26 @@
       const winner = s.winner || (Number(s.hg) >= Number(s.ag) ? s.home : s.away);
       const loser = winner === s.home ? s.away : s.home;
       ensureKnockout(s.tid).push({ id: "ko-" + Date.now(), round: s.round || "Knockout", home: s.home, away: s.away, winner, loser, time: new Date().toLocaleTimeString() });
-      state.pendingScores.splice(idx, 1); saveState(); renderStandings(); renderAdmin();
+      state.pendingScores.splice(idx, 1); saveState(); renderStandings(); renderAdmin(); showToast("Score approved");
     }
-    function rejectScore(id) { if (!hasAdminAccess()) return; state.pendingScores = state.pendingScores.filter(s => s.id !== id); saveState(); renderAdmin(); }
-
-    let adminTapCount = 0;
-    document.getElementById("brandTitle")?.addEventListener("click", () => { adminTapCount += 1; if (adminTapCount >= 5) { adminTapCount = 0; unlockAdminByPinPrompt(); } });
+    function rejectScore(id) { if (!hasAdminAccess()) return; state.pendingScores = state.pendingScores.filter(s => s.id !== id); saveState(); renderAdmin(); showToast("Score declined"); }
 
     function renderAllViews() {
       applyLanguage(); updateAccountUI(); renderNotifications(); renderInvite();
-      for (const fn of [renderStandingsSelect, renderHome, renderPosts, renderStandings, renderChat]) {
+      for (const fn of [renderStandingsSelect, renderHome, renderGameRules, renderPosts, renderStandings, renderChat]) {
         try { fn(); } catch (e) { console.error(fn.name, e); }
       }
       applyAdminVisibility();
       if (hasAdminAccess()) { try { renderAdmin(); } catch (e) { console.error("renderAdmin", e); } }
     }
 
-    if (isTelegramAdmin()) isAdmin = true;
     recordVisit();
     renderAllViews();
     if (getFirebaseBase()) { setSyncLabel("Live Ready"); pullCloudState(); setInterval(pullCloudState, 3000); } else setSyncLabel("Local Only");
-    setInterval(() => document.querySelectorAll(".countdown").forEach(el => { el.textContent = formatCountdown(Number(el.dataset.start)); }), 1000);
+    setInterval(() => document.querySelectorAll(".countdown").forEach(el => {
+      const val = el.querySelector(".cd-val");
+      if (val) val.textContent = formatCountdown(Number(el.dataset.start));
+    }), 1000);
   </script>
 </body>
 </html>
