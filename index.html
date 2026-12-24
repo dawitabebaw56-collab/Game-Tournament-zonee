@@ -86,13 +86,10 @@
     .ko-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
     .ko-status { font-size: 12px; font-weight: 700; margin-top: 4px; }
     .ko-win { color: #86efac; }
-    .ko-out { color: #fca5a5; }
-    /* Champion Banner */
     .champion-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.22), rgba(34, 197, 94, 0.18)); border: 1px solid rgba(245, 158, 11, 0.65); border-radius: 14px; padding: 13px 14px; margin-bottom: 12px; }
     .champion-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: #fde68a; text-transform: uppercase; }
     .champion-name { font-size: 18px; font-weight: 900; margin: 4px 0 2px; color: #fff; }
     body.light .champion-name { color: #0f172a; }
-    /* Accordion Rounds + Next Matchup */
     .next-matchup-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; }
     .next-matchup-label { font-size: 10.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--muted); text-transform: uppercase; }
     .next-matchup-vs { color: var(--danger); font-weight: 900; margin: 0 6px; }
@@ -104,7 +101,6 @@
     .round-pair-row:last-child { border-bottom: none; }
     .round-pair-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; }
     .round-pair-winner { color: #86efac; font-weight: 700; }
-    /* Chat + Reply */
     .chat-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; height: 320px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
     .msg { background: var(--card-2); padding: 8px 10px; border-radius: 10px; font-size: 13px; transition: box-shadow 0.25s; }
     .msg.flash { box-shadow: 0 0 0 2px var(--accent-2); }
@@ -119,8 +115,10 @@
     textarea { min-height: 74px; resize: vertical; }
     .post-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 9px; }
     .rule-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 8px; margin-top: 8px; border: 1px solid var(--border); }
-    .queue-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .pay-row { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 10px; border-radius:8px; background:var(--card-2); border:1px solid var(--border); margin-bottom:6px; }
+    .queue-item { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .pay-card { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+    .pay-acc { margin-top: 5px; font-family: monospace; font-size: 13.5px; font-weight: 700; color: var(--text); word-break: break-all; }
+    .proof-thumb { width: 100%; max-width: 240px; max-height: 170px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); margin-top: 8px; display: block; }
     .tg-links { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
     .tg-link-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--accent-2); color: var(--text); text-decoration: none; font-size: 12px; font-weight: 700; }
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); z-index: 60; }
@@ -176,7 +174,7 @@
             <div id="homeBalance" style="font-size:14px;font-weight:800;color:var(--accent);">0 ETB</div>
             <small id="homeBalanceMeta" style="color:var(--muted);font-size:9.5px;"></small>
           </div>
-          <button type="button" class="warn" style="padding:4px 7px;font-size:11px;" onclick="openWalletModal('withdraw')">Withdraw</button>
+          <button type="button" class="warn" style="padding:4px 7px;font-size:11px;" onclick="openWalletModal()">Withdraw</button>
         </div>
         <button type="button" class="hero-1v1-btn" onclick="openOneVOneModal()">
           <div>
@@ -201,7 +199,6 @@
       <div class="promo-strip" id="homeBannersList"></div>
       <div class="grid" id="tournamentGrid"></div>
 
-      <!-- 1V1 MATCHES SECTION -->
       <div id="oneVOneSection" class="card" style="margin-top:16px;"><div class="card-body">
         <div class="row" style="margin-bottom:10px;">
           <h3 style="margin:0;">1v1 Matches (One-on-One • 10% Fee)</h3>
@@ -211,7 +208,7 @@
       </div></div>
     </section>
 
-    <!-- 1V1 DEDICATED TAB -->
+    <!-- 1V1 TAB -->
     <section id="sec-1v1" class="section">
       <div class="card"><div class="card-body">
         <div class="row" style="margin-bottom:10px;">
@@ -275,7 +272,7 @@
       </div></div>
     </section>
 
-    <!-- KNOCKOUT BRACKET & REGISTERED PLAYERS -->
+    <!-- STANDINGS -->
     <section id="sec-standings" class="section">
       <div class="toolbar">
         <select id="standingsTourney" onchange="renderStandings()" style="max-width:240px;"></select>
@@ -323,7 +320,7 @@
       </div></div>
     </section>
 
-    <!-- ADMIN (STRICTLY OWNER ONLY) -->
+    <!-- ADMIN -->
     <section id="sec-admin" class="section" data-admin-only style="display:none;">
       <div class="card"><div class="card-body">
         <div class="row">
@@ -370,7 +367,7 @@
               <div class="adm-pane" id="adm-regs">
                 <h4 style="margin:0 0 6px;">Pending 1v1 Approvals (10% Fee)</h4>
                 <div id="pendingOneVOneAdmin" style="margin-bottom:14px;"></div>
-                <h4 style="margin:0 0 6px;">Pending Registrations (External Payment)</h4>
+                <h4 style="margin:0 0 6px;">Pending Registrations (Payment TX + Screenshot)</h4>
                 <div id="pendingRegs" style="margin-bottom:14px;"></div>
                 <h4 style="margin:14px 0 6px;">Pending Knockout Results</h4>
                 <div id="pendingScores"></div>
@@ -505,7 +502,7 @@
     <div class="modal">
       <div class="row"><h3 id="walletModalTitle" style="margin:0;">Withdraw Prize Wallet</h3><button type="button" onclick="closeModal('walletModal')">X</button></div>
       <div id="walletAvailInfo" class="desc" style="margin:8px 0;color:#86efac;font-weight:700;"></div>
-      <div id="walletPayMethods" style="font-size:12.5px;margin:10px 0;"></div>
+      <div id="walletPayMethods" style="margin:10px 0;"></div>
       <label for="walletAmount">Amount (ETB)</label>
       <input id="walletAmount" type="number" min="1" step="1" placeholder="e.g. 100" style="margin-bottom:8px;" />
       <label for="walletRef">Receiving Account (Telebirr / CBE)</label>
@@ -546,13 +543,17 @@
     </div>
   </div>
 
-  <!-- JOIN MODAL -->
+  <!-- JOIN MODAL (SEPARATE PAYMENT CARDS + COPY + TX ID + SCREENSHOT) -->
   <div class="modal-backdrop" id="joinModal">
     <div class="modal">
       <div class="row"><h3 id="joinTitle" style="margin:0;">Join Tournament</h3><button type="button" onclick="closeModal('joinModal')">X</button></div>
-      <div id="joinPayInfo" style="color:var(--muted);font-size:13px;margin:10px 0;"></div>
-      <input id="joinTxId" placeholder="Payment TX ID / Reference (Telebirr / CBE)" style="margin-bottom:10px;" />
-      <button type="button" class="primary" style="width:100%;" onclick="submitJoinRequest()">Confirm & Submit Registration</button>
+      <div id="joinFeeSummary" class="desc" style="margin:8px 0 10px;color:var(--text);"></div>
+      <div id="joinPayMethodsList" style="margin-bottom:12px;"></div>
+      <label for="joinTxId">Transaction Reference / ID</label>
+      <input id="joinTxId" placeholder="ለምሳሌ፡ TRX123456789" style="margin-bottom:10px;" />
+      <label for="joinScreenshot">Payment Screenshot (አስገዳጅ)</label>
+      <input id="joinScreenshot" type="file" accept="image/*" style="margin-bottom:12px;font-size:12px;" />
+      <button type="button" class="primary" id="btnSubmitJoin" style="width:100%;" onclick="submitJoinRequest()">ምዝገባ ያጠናቅቁ</button>
     </div>
   </div>
 
@@ -602,6 +603,14 @@
         <div><label for="scWinner">Winner (አልፏል)</label><select id="scWinner"></select></div>
       </div>
       <button type="button" class="blue" id="scoreModalBtn" style="width:100%;" onclick="submitScore()">Save Knockout Result</button>
+    </div>
+  </div>
+
+  <!-- PROOF IMAGE VIEWER MODAL -->
+  <div class="modal-backdrop" id="proofModal">
+    <div class="modal">
+      <div class="row"><h3 style="margin:0;">Payment Screenshot</h3><button type="button" onclick="closeModal('proofModal')">X</button></div>
+      <img id="proofModalImg" src="" alt="Payment proof" style="width:100%;max-height:70vh;object-fit:contain;border-radius:10px;margin-top:10px;background:var(--card-2);" />
     </div>
   </div>
 
@@ -697,14 +706,11 @@
     const defaultState = {
       updatedAt: 0,
       paymentMethods: [
-        { id: "pm-1", name: "Telebirr", value: "09XXXXXXXX" },
-        { id: "pm-2", name: "CBE", value: "1000XXXXXXXXX" }
+        { id: "pm-1", name: "Commercial Bank of Ethiopia (CBE)", value: "1000XXXXXXXXX" },
+        { id: "pm-2", name: "Telebirr", value: "09XXXXXXXX" }
       ],
       rewardText: "50 ETB bonus for every 5 invited friends (Admin editable).",
-      referrals: {},
-      wallets: {},
-      payoutLocks: {},
-      pendingWalletRequests: [],
+      referrals: {}, wallets: {}, payoutLocks: {}, pendingWalletRequests: [],
       tgGroupLinks: [{ id: "tg-1", label: "Game Tournament Zone TG", url: "https://t.me/Game_TournamentZone" }],
       homeBanners: [{ id: "b-1", title: "Welcome", text: "Create tournaments from Admin or join open matches." }],
       gameRules: [
@@ -818,6 +824,27 @@
     function toggleTheme() { document.body.classList.toggle("light"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); if (id === "roomChatModal") { activeChatRoom = null; clearRoomReply(); } }
 
+    function openProofModal(src) {
+      if (!src) return;
+      document.getElementById("proofModalImg").src = src;
+      document.getElementById("proofModal").classList.add("open");
+    }
+
+    function copyAccount(text) {
+      const val = String(text || "");
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast("የአካውንት ቁጥር ኮፒ ሆኗል: " + val)).catch(() => fallbackCopy(val));
+      } else {
+        fallbackCopy(val);
+      }
+    }
+    function fallbackCopy(val) {
+      const ta = document.createElement("textarea");
+      ta.value = val; document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast("የአካውንት ቁጥር ኮፒ ሆኗል: " + val); } catch (_) { showToast("ኮፒ ማድረግ አልተቻለም"); }
+      document.body.removeChild(ta);
+    }
+
     function toggleAdmSidebar() {
       if (!hasAdminAccess()) return;
       document.getElementById("admSide").classList.toggle("closed");
@@ -844,7 +871,7 @@
       if (adminControls) adminControls.style.display = show ? "block" : "none";
     }
 
-    /* PRIZE WALLET (CHAMPION / WINNINGS ONLY — NEVER DEDUCTED ON REGISTRATION) */
+    /* PRIZE WALLET */
     function getBalance(uid = tgAccount.id) { return uid ? Number(state.wallets?.[String(uid)] || 0) : 0; }
     function getLockedWithdraw(uid = tgAccount.id) {
       if (!uid) return 0;
@@ -873,13 +900,27 @@
       showToast(`🏆 ${name} (+${amt} ETB Prize Wallet)`);
     }
 
-    function copyPayValue(val) { navigator.clipboard?.writeText(val).catch(() => {}); showToast("Copied: " + val); }
+    function renderPaymentCardsHtml(includeDelete = false) {
+      return (state.paymentMethods || []).map(pm => `
+        <div class="pay-card">
+          <div class="row">
+            <strong>${escapeHtml(pm.name)}</strong>
+            <div class="row">
+              <button type="button" style="padding:4px 9px;font-size:11.5px;" onclick="copyAccount('${escapeHtml(pm.value).replace(/'/g, "&#39;")}')">Copy</button>
+              ${includeDelete ? `<button type="button" class="danger" style="padding:4px 9px;font-size:11.5px;" onclick="deletePaymentMethod('${pm.id}')">Delete</button>` : ""}
+            </div>
+          </div>
+          <div class="pay-acc">${escapeHtml(pm.value)}</div>
+        </div>
+      `).join("");
+    }
+
     function openWalletModal() {
       if (!requireTelegramAccount("withdraw")) return;
       document.getElementById("walletModalTitle").textContent = "Withdraw Prize Wallet";
       const held = getLockedWithdraw();
       document.getElementById("walletAvailInfo").textContent = `Available Prize: ${getAvailableBalance()} ETB` + (held > 0 ? ` (Pending Hold: ${held} ETB)` : "");
-      document.getElementById("walletPayMethods").innerHTML = (state.paymentMethods || []).map(pm => `<div class="pay-row"><div><b>${escapeHtml(pm.name)}:</b> <span>${escapeHtml(pm.value)}</span></div><button type="button" onclick="copyPayValue('${escapeHtml(pm.value).replace(/'/g, "&#39;")}')">Copy</button></div>`).join("");
+      document.getElementById("walletPayMethods").innerHTML = renderPaymentCardsHtml(false);
       document.getElementById("walletAmount").value = ""; document.getElementById("walletRef").value = "";
       document.getElementById("walletModal").classList.add("open");
     }
@@ -1074,15 +1115,15 @@
 
     function renderPaymentMethods() {
       const box = document.getElementById("paymentMethodsList"); if (!box) return;
-      box.innerHTML = (state.paymentMethods || []).map(pm => `<div class="queue-item"><span><b>${escapeHtml(pm.name)}:</b> ${escapeHtml(pm.value)}</span><button type="button" class="danger" onclick="deletePaymentMethod('${pm.id}')">Delete</button></div>`).join("");
+      box.innerHTML = renderPaymentCardsHtml(true);
     }
     function addPaymentMethod() {
       if (!hasAdminAccess()) return;
       const name = document.getElementById("payMethodName").value.trim(), value = document.getElementById("payMethodValue").value.trim();
-      if (!name || !value) return;
+      if (!name || !value) return showToast("Enter method name and account");
       state.paymentMethods.push({ id: "pm-" + Date.now(), name, value });
       document.getElementById("payMethodName").value = ""; document.getElementById("payMethodValue").value = "";
-      saveState(); renderPaymentMethods();
+      saveState(); renderPaymentMethods(); showToast("Payment method added");
     }
     function deletePaymentMethod(id) { if (!hasAdminAccess()) return; state.paymentMethods = state.paymentMethods.filter(x => x.id !== id); saveState(); renderPaymentMethods(); }
 
@@ -1420,21 +1461,55 @@
       if (!tourney || (tourney.approvedPlayers || []).length >= tourney.maxPlayers) return;
       if (isPlayerInTournament(tourney)) return showToast("Already confirmed");
       if (state.pendingRegistrations.some(r => r.tourneyId === tourney.id && Number(r.uid) === Number(tgAccount.id))) return showToast("Already pending approval");
-      activeJoinTourneyId = id; document.getElementById("joinTitle").textContent = tourney.title;
-      const methods = (state.paymentMethods || []).map(pm => `<b>${escapeHtml(pm.name)}:</b> ${escapeHtml(pm.value)}`).join(" • ");
-      document.getElementById("joinPayInfo").innerHTML = `<div>Fee: <b>${tourney.fee} ETB</b> (Paid externally — Prize Wallet is never deducted)</div><div style="margin-top:4px;">${methods}</div>`;
-      document.getElementById("joinTxId").value = ""; document.getElementById("joinModal").classList.add("open");
+      activeJoinTourneyId = id;
+      document.getElementById("joinTitle").textContent = tourney.title;
+      document.getElementById("joinFeeSummary").innerHTML = `Entry Fee: <b>${tourney.fee} ETB</b> • ከታች ባሉት አካውንቶች ይክፈሉ፣ ከዚያ TX ID እና ስክሪንሾት ያስገቡ።`;
+      document.getElementById("joinPayMethodsList").innerHTML = renderPaymentCardsHtml(false);
+      document.getElementById("joinTxId").value = "";
+      document.getElementById("joinScreenshot").value = "";
+      document.getElementById("joinModal").classList.add("open");
     }
 
     function submitJoinRequest() {
       if (!requireTelegramAccount("register")) return;
       const txId = document.getElementById("joinTxId").value.trim();
-      if (!txId) return showToast("Enter payment TX ID / reference");
+      const file = document.getElementById("joinScreenshot").files[0];
+      if (!txId) return showToast("እባክዎ የትራንዛክሽን መለያ ቁጥር ያስገቡ");
+      if (!file) return showToast("እባክዎ የክፍያ ስክሪንሾት ይላኩ");
       const tourney = state.tournaments.find(x => x.id === activeJoinTourneyId);
       if (!tourney) return;
       if (isPlayerInTournament(tourney) || state.pendingRegistrations.some(r => r.tourneyId === tourney.id && Number(r.uid) === Number(tgAccount.id))) return;
-      state.pendingRegistrations.push({ id: "reg-" + Date.now(), tourneyId: tourney.id, tourneyTitle: tourney.title, fee: tourney.fee, uid: tgAccount.id, player: tgAccount.displayName, name: tgAccount.displayName, txId });
-      saveState(); closeModal("joinModal"); renderHome(); renderStandings(); showToast("Pending Admin approval");
+
+      const btn = document.getElementById("btnSubmitJoin");
+      if (btn) btn.disabled = true;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const screenshotData = String(e.target?.result || "");
+        state.pendingRegistrations.push({
+          id: "reg-" + Date.now(),
+          tourneyId: tourney.id,
+          tourneyTitle: tourney.title,
+          fee: tourney.fee,
+          uid: tgAccount.id,
+          player: tgAccount.displayName,
+          name: tgAccount.displayName,
+          txId,
+          screenshot: screenshotData,
+          time: new Date().toLocaleString()
+        });
+        saveState();
+        if (btn) btn.disabled = false;
+        closeModal("joinModal");
+        renderHome(); renderStandings();
+        if (hasAdminAccess()) renderAdmin();
+        showToast("ምዝገባዎ ለአድሚን ተልኳል");
+      };
+      reader.onerror = function() {
+        if (btn) btn.disabled = false;
+        showToast("ስክሪንሾት ማንበብ አልተቻለም");
+      };
+      reader.readAsDataURL(file);
     }
 
     function openRoundConfigModal() {
@@ -1528,7 +1603,6 @@
       const tourney = state.tournaments.find(x => x.id === tid);
       const matches = ensureKnockout(tid);
 
-      // Champion detection (Final match winner or last completed knockout match)
       const finalMatch = [...matches].reverse().find(m =>
         m.winner && (/final/i.test(m.round || "") || matches.indexOf(m) === matches.length - 1)
       );
@@ -1537,41 +1611,18 @@
       const prizeAmt = parseInt(String(tourney?.prize1 || tourney?.prize || "0").replace(/[^\d]/g, ""), 10) || 0;
 
       const championHtml = championName
-        ? `<div class="champion-banner">
-            <div class="row">
-              <div>
-                <div class="champion-kicker">🏆 Tournament Champion</div>
-                <div class="champion-name">${escapeHtml(championName)}</div>
-                <div class="desc" style="color:var(--text);">${escapeHtml(tourney?.title || "")}${tourney?.prize1 ? ` • 1st Prize: ${escapeHtml(tourney.prize1)}` : (tourney?.prize ? ` • Prize: ${escapeHtml(tourney.prize)}` : "")}</div>
-              </div>
-              ${hasAdminAccess() && championPlayer?.id && prizeAmt > 0
-                ? `<button type="button" class="primary" onclick="quickCreditChampion(${Number(championPlayer.id)}, ${prizeAmt}, '${escapeHtml(championName).replace(/'/g, "&#39;")}')">+ Credit ${prizeAmt} ETB</button>`
-                : `<span class="badge champ">🏆 Champion</span>`}
-            </div>
-          </div>`
+        ? `<div class="champion-banner"><div class="row"><div><div class="champion-kicker">🏆 Tournament Champion</div><div class="champion-name">${escapeHtml(championName)}</div><div class="desc" style="color:var(--text);">${escapeHtml(tourney?.title || "")}${tourney?.prize1 ? ` • 1st Prize: ${escapeHtml(tourney.prize1)}` : (tourney?.prize ? ` • Prize: ${escapeHtml(tourney.prize)}` : "")}</div></div>${hasAdminAccess() && championPlayer?.id && prizeAmt > 0 ? `<button type="button" class="primary" onclick="quickCreditChampion(${Number(championPlayer.id)}, ${prizeAmt}, '${escapeHtml(championName).replace(/'/g, "&#39;")}')">+ Credit ${prizeAmt} ETB</button>` : `<span class="badge champ">🏆 Champion</span>`}</div></div>`
         : "";
 
-      // Next Matchup card
       const nextMatch = matches.find(m => !m.winner) || matches[matches.length - 1];
       const nextMatchHtml = nextMatch
-        ? `<div class="next-matchup-card">
-            <div class="next-matchup-label">Next Matchup</div>
-            <div style="margin-top:4px;font-size:14px;font-weight:800;">
-              ${escapeHtml(nextMatch.home)} <span class="next-matchup-vs">VS</span> ${escapeHtml(nextMatch.away)}
-            </div>
-            <div class="round-pair-sub">${escapeHtml(nextMatch.round || "Round")} • ${nextMatch.winner ? "complete" : "scheduled"}</div>
-          </div>`
+        ? `<div class="next-matchup-card"><div class="next-matchup-label">Next Matchup</div><div style="margin-top:4px;font-size:14px;font-weight:800;">${escapeHtml(nextMatch.home)} <span class="next-matchup-vs">VS</span> ${escapeHtml(nextMatch.away)}</div><div class="round-pair-sub">${escapeHtml(nextMatch.round || "Round")} • ${nextMatch.winner ? "complete" : "scheduled"}</div></div>`
         : "";
 
-      // Accordion rounds
       const openRoundSet = window._openRounds || new Set();
       const playersCount = (tourney?.approvedPlayers || []).length;
       const grouped = {};
-      matches.forEach(m => {
-        const r = m.round || "Round 1";
-        if (!grouped[r]) grouped[r] = [];
-        grouped[r].push(m);
-      });
+      matches.forEach(m => { const r = m.round || "Round 1"; if (!grouped[r]) grouped[r] = []; grouped[r].push(m); });
       const roundNames = Object.keys(grouped);
       if (roundNames.length && !openRoundSet.size) openRoundSet.add(roundNames[0]);
       window._openRounds = openRoundSet;
@@ -1581,33 +1632,10 @@
             const list = grouped[rName];
             const slots = Math.max(playersCount || list.length * 2, list.length * 2) / Math.pow(2, idx);
             const isOpen = openRoundSet.has(rName);
-            return `<div class="round-acc ${isOpen ? "open" : ""}">
-              <button type="button" class="round-acc-head" onclick="toggleRoundAcc('${escapeHtml(rName).replace(/'/g, "&#39;")}')">
-                <span>${isOpen ? "▾" : "▸"} ${escapeHtml(rName)}</span>
-                <span style="color:var(--muted);font-size:12px;">${Math.round(slots)} slots</span>
-              </button>
-              <div class="round-acc-body">
-                ${list.map(m => {
-                  const scoreTxt = (m.homeScore !== "" && m.homeScore !== undefined && m.awayScore !== "" && m.awayScore !== undefined) ? ` (${m.homeScore}-${m.awayScore})` : "";
-                  return `<div class="round-pair-row">
-                    <div class="row">
-                      <strong>${escapeHtml(m.home)} <span class="next-matchup-vs">VS</span> ${escapeHtml(m.away)}${escapeHtml(scoreTxt)}</strong>
-                      ${hasAdminAccess() ? `<div class="row">
-                        <button type="button" style="padding:2px 7px;font-size:11px;" onclick="openDirectScoreModal('${m.id}')">Score</button>
-                        <button type="button" class="danger" style="padding:2px 7px;font-size:11px;" onclick="deleteKnockoutMatch('${tid}','${m.id}')">Del</button>
-                      </div>` : ""}
-                    </div>
-                    <div class="round-pair-sub">${m.winner ? `complete · <span class="round-pair-winner">Winner: ${escapeHtml(m.winner)}</span>` : `scheduled`}</div>
-                    ${hasAdminAccess() ? `<div class="row" style="margin-top:6px;">
-                      ${!m.winner
-                        ? `<button type="button" class="primary" style="padding:3px 7px;font-size:11px;" onclick="pickKnockoutWinner('${tid}','${m.id}','a')">${escapeHtml(m.home)} Win</button>
-                           <button type="button" class="blue" style="padding:3px 7px;font-size:11px;" onclick="pickKnockoutWinner('${tid}','${m.id}','b')">${escapeHtml(m.away)} Win</button>`
-                        : `<button type="button" class="warn" style="padding:3px 7px;font-size:11px;" onclick="resetKnockoutMatch('${tid}','${m.id}')">Reset</button>`}
-                    </div>` : ""}
-                  </div>`;
-                }).join("")}
-              </div>
-            </div>`;
+            return `<div class="round-acc ${isOpen ? "open" : ""}"><button type="button" class="round-acc-head" onclick="toggleRoundAcc('${escapeHtml(rName).replace(/'/g, "&#39;")}')"><span>${isOpen ? "▾" : "▸"} ${escapeHtml(rName)}</span><span style="color:var(--muted);font-size:12px;">${Math.round(slots)} slots</span></button><div class="round-acc-body">${list.map(m => {
+              const scoreTxt = (m.homeScore !== "" && m.homeScore !== undefined && m.awayScore !== "" && m.awayScore !== undefined) ? ` (${m.homeScore}-${m.awayScore})` : "";
+              return `<div class="round-pair-row"><div class="row"><strong>${escapeHtml(m.home)} <span class="next-matchup-vs">VS</span> ${escapeHtml(m.away)}${escapeHtml(scoreTxt)}</strong>${hasAdminAccess() ? `<div class="row"><button type="button" style="padding:2px 7px;font-size:11px;" onclick="openDirectScoreModal('${m.id}')">Score</button><button type="button" class="danger" style="padding:2px 7px;font-size:11px;" onclick="deleteKnockoutMatch('${tid}','${m.id}')">Del</button></div>` : ""}</div><div class="round-pair-sub">${m.winner ? `complete · <span class="round-pair-winner">Winner: ${escapeHtml(m.winner)}</span>` : `scheduled`}</div>${hasAdminAccess() ? `<div class="row" style="margin-top:6px;">${!m.winner ? `<button type="button" class="primary" style="padding:3px 7px;font-size:11px;" onclick="pickKnockoutWinner('${tid}','${m.id}','a')">${escapeHtml(m.home)} Win</button><button type="button" class="blue" style="padding:3px 7px;font-size:11px;" onclick="pickKnockoutWinner('${tid}','${m.id}','b')">${escapeHtml(m.away)} Win</button>` : `<button type="button" class="warn" style="padding:3px 7px;font-size:11px;" onclick="resetKnockoutMatch('${tid}','${m.id}')">Reset</button>`}</div>` : ""}</div>`;
+            }).join("")}</div></div>`;
           }).join("")
         : `<div class="card"><div class="card-body"><span class="desc">No knockout matches yet.</span></div></div>`;
 
@@ -1763,30 +1791,67 @@
       document.getElementById("pendingWalletReqs").innerHTML = (state.pendingWalletRequests || []).filter(r => r.type === "withdraw").map(r => `<div class="queue-item"><span><b>WITHDRAW</b> • ${escapeHtml(r.player)} • <b>${r.amount} ETB</b> (${escapeHtml(r.ref || "No Account")})</span><div><button type="button" class="primary" onclick="approveWalletRequest('${r.id}')">Paid</button><button type="button" class="warn" onclick="refundWalletRequest('${r.id}')">Refund</button></div></div>`).join("") || `<div class="desc">No pending withdraw requests.</div>`;
       const pend1v1 = (state.oneVOneMatches || []).filter(m => m.status === "pending_admin");
       document.getElementById("pendingOneVOneAdmin").innerHTML = pend1v1.length ? pend1v1.map(m => `<div class="queue-item"><span><b>1v1</b> • ${escapeHtml(m.challengerName)} vs ${escapeHtml(m.opponentName)} • Fee: ${m.fee} ETB</span><div><button type="button" class="primary" onclick="approveOneVOneMatch('${m.id}')">Approve</button><button type="button" class="danger" onclick="rejectOneVOneMatch('${m.id}')">Decline</button></div></div>`).join("") : `<div class="desc">No pending 1v1 approvals.</div>`;
+
       document.getElementById("pendingRegs").innerHTML = state.pendingRegistrations.length
-        ? state.pendingRegistrations.map(r => `<div class="queue-item"><span><b>${escapeHtml(r.player)}</b> -> ${escapeHtml(r.tourneyTitle)} (TX: ${escapeHtml(r.txId || "-")})</span><div><button type="button" class="primary" onclick="approveReg('${r.id}')">Approve</button><button type="button" class="danger" onclick="rejectReg('${r.id}')">Decline</button></div></div>`).join("")
+        ? state.pendingRegistrations.map(r => `
+          <div class="queue-item">
+            <div style="flex:1;min-width:220px;">
+              <div><b>${escapeHtml(r.player)}</b> (#${escapeHtml(r.uid)}) → <b>${escapeHtml(r.tourneyTitle)}</b></div>
+              <div class="desc" style="color:var(--text);">TX: <code>${escapeHtml(r.txId || "-")}</code> • Fee: ${escapeHtml(r.fee ?? "-")} ETB • ${escapeHtml(r.time || "")}</div>
+              ${r.screenshot ? `<img class="proof-thumb" src="${r.screenshot}" alt="Proof" onclick="openProofModal('${r.screenshot.replace(/'/g, "&#39;")}')" style="cursor:pointer;" />` : `<div class="desc">No screenshot attached</div>`}
+            </div>
+            <div class="row">
+              <button type="button" class="primary" onclick="approveReg('${r.id}')">Approve</button>
+              <button type="button" class="danger" onclick="rejectReg('${r.id}')">Decline</button>
+            </div>
+          </div>
+        `).join("")
         : `<div class="desc">No pending registrations.</div>`;
+
       document.getElementById("pendingScores").innerHTML = state.pendingScores.map(s => `<div class="queue-item"><span><b>${escapeHtml(s.home)}</b> vs <b>${escapeHtml(s.away)}</b></span><div><button type="button" class="primary" onclick="approveScore('${s.id}')">Approve</button><button type="button" class="danger" onclick="rejectScore('${s.id}')">Decline</button></div></div>`).join("");
     }
+
     function approveReg(id) {
-      if (!hasAdminAccess() || lockSet.has(id)) return;
+      if (!hasAdminAccess()) return showToast("Admin only");
+      if (lockSet.has(id)) return;
       lockSet.add(id);
       try {
-        const idx = state.pendingRegistrations.findIndex(r => r.id === id); if (idx === -1) return;
-        const r = state.pendingRegistrations[idx], tourney = state.tournaments.find(x => x.id === r.tourneyId);
-        if (!tourney) { state.pendingRegistrations.splice(idx, 1); saveState(); renderAdmin(); return; }
-        if ((tourney.approvedPlayers || []).length >= tourney.maxPlayers) return showToast("Tournament is FULL");
+        const idx = state.pendingRegistrations.findIndex(r => String(r.id) === String(id));
+        if (idx === -1) return showToast("Registration not found");
+        const r = state.pendingRegistrations[idx];
+        const tourney = state.tournaments.find(x => String(x.id) === String(r.tourneyId));
+        if (!tourney) {
+          state.pendingRegistrations.splice(idx, 1);
+          saveState(); renderAdmin();
+          return showToast("Tournament not found; removed stale request");
+        }
+        tourney.approvedPlayers = Array.isArray(tourney.approvedPlayers) ? tourney.approvedPlayers : [];
+        if (tourney.approvedPlayers.length >= Number(tourney.maxPlayers || 16)) {
+          return showToast("ውድድሩ ሙሉ ነው (FULL)");
+        }
         const uidNum = Number(r.uid);
         if (!tourney.approvedPlayers.some(p => Number(p.id) === uidNum)) {
-          tourney.approvedPlayers.push({ id: uidNum, name: r.name || r.player, photo: "" });
+          tourney.approvedPlayers.push({
+            id: uidNum,
+            name: r.name || r.player || `User ${uidNum}`,
+            photo: r.screenshot || ""
+          });
         }
         state.pendingRegistrations.splice(idx, 1);
-        saveState(); renderBalanceUI(); renderHome(); renderStandings(); renderAdmin(); showToast("Approved & Confirmed");
-      } finally { lockSet.delete(id); }
+        saveState();
+        renderBalanceUI(); renderHome(); renderStandings(); renderAdmin();
+        showToast("ተጫዋቹ በተሳካ ሁኔታ ጸድቋል");
+      } catch (err) {
+        console.error("approveReg error:", err);
+        showToast("Approve error — check console");
+      } finally {
+        lockSet.delete(id);
+      }
     }
+
     function rejectReg(id) {
       if (!hasAdminAccess()) return;
-      state.pendingRegistrations = state.pendingRegistrations.filter(r => r.id !== id);
+      state.pendingRegistrations = state.pendingRegistrations.filter(r => String(r.id) !== String(id));
       saveState(); renderHome(); renderStandings(); renderAdmin(); showToast("Declined");
     }
     function approveScore(id) {
